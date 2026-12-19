@@ -1,0 +1,69 @@
+"""Browser smoke test for the static checkout. Run: python3 tests/reader_smoke.py."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import os
+import sys
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        pass
+
+def check():
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT))) as server:
+        t = Thread(target=server.serve_forever, daemon=True)
+        t.start()
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM", "/usr/bin/chromium"), args=["--no-sandbox"])
+                url = f"http://127.0.0.1:{server.server_port}/"
+                page = browser.new_page(viewport={"width":390,"height":844})
+                errors = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto(url, wait_until="domcontentloaded")
+                expect(page.locator("#issueGrid article")).to_have_count(30)
+                expect(page.get_by_role("heading", name="Issue 030 · The Long Way Home")).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth"), "mobile overflow"
+                link = page.get_by_role("link", name="Read issue 001: The Interview")
+                card = link.locator("..")
+                assert card.locator("img").get_attribute("src") == "comics/001/page-01.webp"
+                link.focus()
+                link.press("Enter")
+                expect(page).to_have_url(url+"#issue-1")
+                expect(page.locator("#readerTitle")).to_be_focused()
+                expect(page.locator("#pageLabel")).to_have_text("Page 1 of 4")
+                expect(page.locator("#prev")).to_be_disabled()
+                for num in range(1,5):
+                    expect(page.locator("#readerStage img")).to_have_attribute("src", f"comics/001/page-{num:02d}.webp")
+                    page.wait_for_function("document.querySelector('#readerStage img')?.naturalWidth > 0")
+                    if num < 4:
+                        page.keyboard.press("ArrowRight")
+                expect(page.locator("#next")).to_be_disabled()
+                page.keyboard.press("ArrowLeft")
+                expect(page.locator("#pageLabel")).to_have_text("Page 3 of 4")
+                page.keyboard.press("Escape")
+                expect(page.locator("#reader")).to_be_hidden()
+                expect(link).to_be_focused()
+                page.goto(url+"#issue-1")
+                expect(page.locator("#readerTitle")).to_have_text("Issue 001 · The Interview")
+                preview = page.get_by_role("link", name="Preview issue 030: The Long Way Home")
+                if preview.count():
+                    preview.click()
+                    expect(page.locator("#pageLabel")).to_have_text("Preview only")
+                    expect(page.locator("#readerStage img")).to_have_count(0)
+                    expect(page.locator("#next")).to_be_disabled()
+                    page.go_back()
+                    expect(page.locator("#readerTitle")).to_have_text("Issue 001 · The Interview")
+                assert not errors, errors
+                browser.close()
+        finally:
+            server.shutdown()
+    print("Passed: mobile layout, issue catalog, first cover, all pages, keyboard, direct links, preview routing.")
+
+if __name__ == "__main__":
+    check()

@@ -1,30 +1,26 @@
 # Hearts & Company
 
-A mobile-friendly comic website for **Hearts & Company**, featuring Max, Romeo, Professor, Chaos, Emma, and their growing circle of friends.
+A mobile-friendly comic library following Max, Emma, Kenny, Njoki, Diana, and Neema through everyday adventures in Dar es Salaam and Nairobi.
 
-## Current status
-- Homepage, character introductions, and a two-season issue library are committed.
-- An on-page reader is implemented with previous/next controls.
-- Comic art has **not** been uploaded. Issue cards are previews until their pages are available.
-- Hosting is deliberately deferred. The repository is the source of truth.
+- Season One: Issues 001–020.
+- Season Two: Issues 021–030.
+- Published issue cards show their cover art and open a four-page reader. Unpublished issues appear as previews without artwork.
 
-## Add a complete comic issue
-1. Export each illustrated comic page as an optimized WebP, PNG, or JPG image. Preserve the intended page order and portrait proportions.
-2. Upload images to a folder such as `comics/001/page-01.webp`, `comics/001/page-02.webp`, and so on.
-3. In `index.html`, find `const issues = [...]` near the end of the file.
-4. For that issue, populate `pages` with image paths in reading order:
-   ```js
-   {number:1,title:"The Interview Day",season:1,pages:[
-     "comics/001/page-01.webp",
-     "comics/001/page-02.webp"
-   ]}
+## Read the comic
+
+Open the site's index, choose **Read issue**, and use **Previous** or **Next**. Arrow keys also turn pages. A link ending in `#issue-1` opens Issue 001 directly.
+
+## Add a complete issue
+
+1. Export all four portrait pages, starting with the cover, as optimized WebP files.
+2. Put them in `comics/NNN/` as `page-01.webp` through `page-04.webp`, using the three-digit issue number.
+3. At the end of `index.html`, populate that issue's `pages` array with those four relative paths in order. Publish sequentially and only mark an issue ready after its four files are present.
+4. Serve the checkout locally to verify the reader before committing:
+
+   ```sh
+   python3 -m http.server 8000
    ```
-5. Commit the changes. The issue's button changes from **Preview issue** to **Read issue**, and the reader shows the images.
 
-Do not add an issue as published until its artwork is actually uploaded. Existing entries are a small preview, not a claim that the full archive is online.
+   Open [the local site](http://localhost:8000/) and check the cover, all four pages, and the direct issue link.
 
-## Publishing later
-This is a static site. It can be published with GitHub Pages or Cloudflare Pages later, without requiring a backend. No hosting configuration has been enabled yet.
-
-## Project boundaries
-This repository is separate from Radken and other projects. Avoid uploading private information or artwork without publication rights.
+This repository is separate from Radken and other projects.
