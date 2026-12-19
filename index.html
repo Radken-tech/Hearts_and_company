@@ -2,24 +2,97 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201333"><title>Hearts & Company | Comics</title>
 <style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#221633;background:#fff7e8}*{box-sizing:border-box}body{margin:0}a{color:inherit}header{background:#241337;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:1.45rem;color:#ffdf55}nav{display:flex;gap:18px}nav a{text-decoration:none;font-weight:700}main{max-width:1100px;margin:auto;padding:0 22px 80px}.hero{background:linear-gradient(125deg,#ffdd4f,#ff7d63);border:4px solid #241337;border-radius:22px;box-shadow:9px 9px 0 #241337;margin:34px 0;padding:40px 30px}.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1;margin:0;text-transform:uppercase;letter-spacing:-.05em}.hero p{font-size:1.2rem;max-width:650px}h2{font-size:2rem;margin:40px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.tile{background:white;border:3px solid #241337;border-radius:14px;padding:20px;box-shadow:5px 5px 0 #241337}.cover{height:180px;background:repeating-radial-gradient(circle at 20% 30%,#ffda62 0 5px,#ffc44c 6px 12px);border:2px solid #241337;border-radius:8px;display:grid;place-items:center;font-size:2rem;font-weight:900;text-align:center}.tag{display:inline-block;background:#241337;color:white;padding:5px 10px;border-radius:20px;font-size:.78rem;font-weight:700}.button,button{background:#241337;color:white;border:2px solid #241337;border-radius:9px;padding:12px 17px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px}.button:hover,button:hover{background:#603783}button:disabled{opacity:.45;cursor:not-allowed}.muted{color:#665b69}.reader{margin-top:28px;background:white;border:3px solid #241337;border-radius:18px;padding:20px}.reader[hidden]{display:none}.reader-stage{min-height:340px;background:#fff2ca;border:3px dashed #bca76e;border-radius:12px;display:grid;place-items:center;text-align:center;padding:24px}.reader-stage img{display:block;width:100%;max-width:760px;height:auto;margin:auto}.controls{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.controls button{margin-top:0}.people .tile{border-top:12px solid #f16d65}footer{padding:25px;text-align:center;background:#241337;color:white}small{line-height:1.5}@media(max-width:480px){.hero{padding:28px 20px}nav{gap:10px}.controls{justify-content:center}}
+
+.cover--art{height:auto;aspect-ratio:2/3;overflow:hidden;background:#fff2ca}
+.cover--art img{width:100%;height:100%;object-fit:cover;display:block}
+.tile h3{margin-bottom:8px}.tile .tag{margin-bottom:0}
+a:focus-visible,button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #9a3db2;outline-offset:3px}
+.reader-stage{padding:clamp(4px,3vw,24px)}
+@media(max-width:480px){.reader{padding:10px}main{padding-inline:14px}}
 </style></head><body>
 <header><strong>♥ Hearts & Company</strong><nav><a href="#issues">Issues</a><a href="#characters">Characters</a><a href="#about">About</a></nav></header>
 <main><section class="hero"><span class="tag">THE COMIC UNIVERSE</span><h1>Hearts &<br>Company!</h1><p>Big hearts. Bad plans. Good friends. Follow Max, Emma, Kenny, Njoki, Diana and Neema through hilarious adventures in Dar es Salaam and Nairobi.</p><a class="button" href="#issues">Explore the comics ↓</a></section>
-<section id="issues"><h2>Comic library</h2><p class="muted">Browse by season. Issues will be readable here as soon as their illustrated pages are uploaded.</p><div class="grid" id="issueGrid"></div></section>
-<section class="reader" id="reader" hidden aria-live="polite"><div class="controls"><h2 id="readerTitle">Comic reader</h2><button id="closeReader" type="button">Close ✕</button></div><div class="reader-stage" id="readerStage"></div><div class="controls"><button id="prev" type="button">← Previous</button><span id="pageLabel"></span><button id="next" type="button">Next →</button></div></section>
+<section id="issues"><h2>Comic library</h2><p class="muted">Season One covers issues 001–020. Season Two starts with Issue 021. Published issues can be read online; the others are listed as previews.</p><div class="grid" id="issueGrid"></div></section>
+<section class="reader" id="reader" hidden aria-labelledby="readerTitle"><div class="controls"><h2 id="readerTitle" tabindex="-1">Comic reader</h2><button id="closeReader" type="button">Close ✕</button></div><div class="reader-stage" id="readerStage"></div><div class="controls"><button id="prev" type="button">← Previous</button><span id="pageLabel" role="status"></span><button id="next" type="button">Next →</button></div></section>
 <section id="characters" class="people"><h2>Meet the crew</h2><div class="grid"><article class="tile"><h3>Max</h3><p>Confident and famous for three-word plans that unravel spectacularly.</p></article><article class="tile"><h3>Emma</h3><p>The playful instigator who brings unusual props and laughs hardest.</p></article><article class="tile"><h3>Kenny</h3><p>Calm, dryly funny, fond of singing, sunsets and pudding.</p></article><article class="tile"><h3>Njoki</h3><p>The thoughtful planner whose bookings sometimes go hilariously sideways.</p></article><article class="tile"><h3>Diana</h3><p>Her 'little' shortcuts often turn into the biggest adventures.</p></article><article class="tile"><h3>Neema</h3><p>Nine years old and already running the family like a government.</p></article></div></section>
-<section id="about"><h2>About the comic</h2><p><strong>Hearts & Company</strong> is a friendship-driven comedy about everyday adventures, work mishaps, family and growing relationships. There are no personified hearts; Max's inner voice appears in thought bubbles. Season One spans Issues 001–020, and Season Two begins with The Shortcut. Full illustrated pages are being prepared for online reading.</p></section></main>
+<section id="about"><h2>About the comic</h2><p><strong>Hearts & Company</strong> is a friendship-driven comedy about everyday adventures, work mishaps, family and growing relationships. There are no personified hearts; Max's inner voice appears in thought bubbles. Season One spans Issues 001–020, and Season Two begins with The Shortcut. Open the comic library to see which issues are available to read.</p></section></main>
 <footer><small>© Hearts & Company · A comic in progress</small></footer>
 <script>
-/* Add real page image paths here when artwork is ready, e.g.
-   {number:1,title:"...",season:1,pages:["comics/001/page-01.webp","comics/001/page-02.webp"]}
-*/
-const issues=[{"number":1,"title":"The Interview","season":1,"pages":[]},{"number":2,"title":"The Date Disaster","season":1,"pages":[]},{"number":3,"title":"The Viral Disaster","season":1,"pages":[]},{"number":4,"title":"First Day Fiasco","season":1,"pages":[]},{"number":5,"title":"Paper Jam","season":1,"pages":[]},{"number":6,"title":"The Bao Rematch","season":1,"pages":[]},{"number":7,"title":"Goat Overboard","season":1,"pages":[]},{"number":8,"title":"The Family Relay","season":1,"pages":[]},{"number":9,"title":"Mic Check","season":1,"pages":[]},{"number":10,"title":"The Mystery Menu","season":1,"pages":[]},{"number":11,"title":"The Third Floor","season":1,"pages":[]},{"number":12,"title":"Kite Expectations","season":1,"pages":[]},{"number":13,"title":"The Treasure Hunt","season":1,"pages":[]},{"number":14,"title":"Everyone in Frame","season":1,"pages":[]},{"number":15,"title":"Room for Four?","season":1,"pages":[]},{"number":16,"title":"The Slow Race","season":1,"pages":[]},{"number":17,"title":"The Seat Swap","season":1,"pages":[]},{"number":18,"title":"The Short Walk","season":1,"pages":[]},{"number":19,"title":"Basket Case","season":1,"pages":[]},{"number":20,"title":"Five Minutes Early","season":1,"pages":[]},{"number":21,"title":"The Shortcut","season":2,"pages":[]}];
-const grid=document.getElementById('issueGrid'),reader=document.getElementById('reader'),stage=document.getElementById('readerStage'),pageLabel=document.getElementById('pageLabel');let current=null,page=0;
-for(const issue of issues){const card=document.createElement('article');card.className='tile';const cover=document.createElement('div');cover.className='cover';cover.textContent='ISSUE '+String(issue.number).padStart(3,'0');const tag=document.createElement('p');tag.className='tag';tag.textContent='Season '+issue.season;const heading=document.createElement('h3');heading.textContent=issue.title;const note=document.createElement('p');note.className='muted';note.textContent=issue.pages.length?'Read online':'Artwork coming soon';const btn=document.createElement('button');btn.textContent=issue.pages.length?'Read issue':'Preview issue';btn.onclick=()=>openIssue(issue);card.append(cover,tag,heading,note,btn);grid.append(card)}
-function openIssue(issue){current=issue;page=0;history.replaceState(null,"","#issue-"+issue.number);reader.hidden=false;document.getElementById('readerTitle').textContent='Issue '+String(issue.number).padStart(3,'0')+' · '+issue.title;renderPage();reader.scrollIntoView({behavior:'smooth'})}
-function renderPage(){stage.replaceChildren();if(!current.pages.length){const msg=document.createElement('div');msg.innerHTML='<h3>Illustrated pages coming soon</h3><p>This issue is listed in the library, but its comic artwork has not been uploaded yet.</p>';stage.append(msg);pageLabel.textContent='Preview only'}else{const img=document.createElement('img');img.src=current.pages[page];img.alt='Comic issue '+current.number+', page '+(page+1);img.loading='lazy';stage.append(img);pageLabel.textContent='Page '+(page+1)+' of '+current.pages.length}document.getElementById('prev').disabled=page===0;document.getElementById('next').disabled=!current.pages.length||page===current.pages.length-1}
-document.getElementById('prev').onclick=()=>{if(page>0){page--;renderPage()}};document.getElementById('next').onclick=()=>{if(current&&page<current.pages.length-1){page++;renderPage()}};document.getElementById('closeReader').onclick=()=>{reader.hidden=true;history.replaceState(null,'','#issues');document.getElementById('issues').scrollIntoView({behavior:'smooth'})};
-document.addEventListener('keydown',event=>{if(reader.hidden||!current)return;if(event.key==='ArrowLeft'&&!document.getElementById('prev').disabled)document.getElementById('prev').click();if(event.key==='ArrowRight'&&!document.getElementById('next').disabled)document.getElementById('next').click();if(event.key==='Escape')document.getElementById('closeReader').click()});
-const linkedIssue=location.hash.match(/^#issue-([0-9]+)$/);if(linkedIssue){const issue=issues.find(i=>i.number===Number(linkedIssue[1]));if(issue)openIssue(issue)}
+const issues=[{"number":1,"title":"The Interview","season":1,"pages":["comics/001/page-01.webp","comics/001/page-02.webp","comics/001/page-03.webp","comics/001/page-04.webp"]},{"number":2,"title":"The Date Disaster","season":1,"pages":[]},{"number":3,"title":"The Viral Disaster","season":1,"pages":[]},{"number":4,"title":"First Day Fiasco","season":1,"pages":[]},{"number":5,"title":"Paper Jam","season":1,"pages":[]},{"number":6,"title":"The Bao Rematch","season":1,"pages":[]},{"number":7,"title":"Goat Overboard","season":1,"pages":[]},{"number":8,"title":"The Family Relay","season":1,"pages":[]},{"number":9,"title":"Mic Check","season":1,"pages":[]},{"number":10,"title":"The Mystery Menu","season":1,"pages":[]},{"number":11,"title":"The Third Floor","season":1,"pages":[]},{"number":12,"title":"Kite Expectations","season":1,"pages":[]},{"number":13,"title":"The Treasure Hunt","season":1,"pages":[]},{"number":14,"title":"Everyone in Frame","season":1,"pages":[]},{"number":15,"title":"Room for Four?","season":1,"pages":[]},{"number":16,"title":"The Slow Race","season":1,"pages":[]},{"number":17,"title":"The Seat Swap","season":1,"pages":[]},{"number":18,"title":"The Short Walk","season":1,"pages":[]},{"number":19,"title":"Basket Case","season":1,"pages":[]},{"number":20,"title":"Five Minutes Early","season":1,"pages":[]},{"number":21,"title":"The Shortcut","season":2,"pages":[]},{"number":22,"title":"The Talent Show","season":2,"pages":[]},{"number":23,"title":"The Sound Effects","season":2,"pages":[]},{"number":24,"title":"The Rain Check","season":2,"pages":[]},{"number":25,"title":"The Pudding Cup","season":2,"pages":[]},{"number":26,"title":"Two Tickets","season":2,"pages":[]},{"number":27,"title":"Keep Rolling","season":2,"pages":[]},{"number":28,"title":"The White Sheet","season":2,"pages":[]},{"number":29,"title":"Technical Difficulties","season":2,"pages":[]},{"number":30,"title":"The Long Way Home","season":2,"pages":[]}];
+const grid=document.getElementById('issueGrid'),reader=document.getElementById('reader');
+const stage=document.getElementById('readerStage'),title=document.getElementById('readerTitle');
+const pageLabel=document.getElementById('pageLabel'),prev=document.getElementById('prev'),next=document.getElementById('next');
+const issueLinks=new Map();
+let current=null,page=0;
+const issueNo=issue=>String(issue.number).padStart(3,'0');
+function make(tag, className, text){const el=document.createElement(tag);if(className)el.className=className;if(text)el.textContent=text;return el}
+function unavailableCover(cover,issue){
+  cover.classList.remove('cover--art');
+  cover.textContent='ISSUE '+issueNo(issue);
+}
+for(const issue of issues){
+  const card=make('article','tile'),cover=make('div','cover');
+  if(issue.pages.length){
+    cover.classList.add('cover--art');
+    const img=make('img');img.src=issue.pages[0];img.alt=issue.title+' cover';img.loading='lazy';img.width=400;img.height=600;
+    img.addEventListener('error',()=>unavailableCover(cover,issue),{once:true});
+    cover.append(img);
+  }else{unavailableCover(cover,issue)}
+  const tag=make('p','tag','Season '+issue.season);
+  const heading=make('h3',null,'Issue '+issueNo(issue)+' · '+issue.title);
+  const note=make('p','muted',issue.pages.length?'Read online':'Artwork not yet published');
+  const link=make('a','button',issue.pages.length?'Read issue':'Preview issue');
+  link.href='#issue-'+issue.number;
+  link.setAttribute('aria-label',(issue.pages.length?'Read':'Preview')+' issue '+issueNo(issue)+': '+issue.title);
+  link.addEventListener('click',event=>{
+    if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&location.hash===link.hash){
+      event.preventDefault();openIssue(issue);
+    }
+  });
+  issueLinks.set(issue.number,link);
+  card.append(cover,tag,heading,note,link);grid.append(card);
+}
+function openIssue(issue){
+  current=issue;page=0;reader.hidden=false;
+  title.textContent='Issue '+issueNo(issue)+' · '+issue.title;
+  renderPage();title.focus({preventScroll:true});reader.scrollIntoView({block:'start'});
+}
+function renderPage(){
+  stage.replaceChildren();
+  const pages=current.pages;
+  if(!pages.length){
+    const msg=make('div');msg.append(make('h3',null,'Artwork not yet published'),make('p',null,'This issue is listed in the library, but its illustrated pages are not online.'));stage.append(msg);
+    pageLabel.textContent='Preview only';
+  }else{
+    const img=make('img');
+    img.alt='Issue '+issueNo(current)+': '+current.title+', page '+(page+1);
+    img.width=760;img.height=1140;
+    img.addEventListener('error',()=>{if(img.parentElement===stage)stage.replaceChildren(make('p',null,'This page could not load. Reload to try again.'))},{once:true});
+    stage.append(img);img.src=pages[page];
+    pageLabel.textContent='Page '+(page+1)+' of '+pages.length;
+  }
+  prev.disabled=page===0;next.disabled=!pages.length||page>=pages.length-1;
+}
+function hideReader(restoreFocus=false){
+  const link=current&&issueLinks.get(current.number);
+  reader.hidden=true;current=null;stage.replaceChildren();
+  if(restoreFocus&&link)link.focus();
+}
+function route(){
+  const match=/^#issue-(\d+)$/.exec(location.hash);
+  const issue=match&&issues.find(i=>i.number===Number(match[1]));
+  if(issue)openIssue(issue);else hideReader();
+}
+prev.addEventListener('click',()=>{if(page>0){page--;renderPage()}});
+next.addEventListener('click',()=>{if(current&&page<current.pages.length-1){page++;renderPage()}});
+document.getElementById('closeReader').addEventListener('click',()=>{
+  history.replaceState(null,'','#issues');hideReader(true);
+});
+document.addEventListener('keydown',event=>{
+  if(reader.hidden||!current||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)||event.target.isContentEditable)return;
+  if(event.key==='ArrowLeft'&&!prev.disabled){event.preventDefault();prev.click()}
+  if(event.key==='ArrowRight'&&!next.disabled){event.preventDefault();next.click()}
+  if(event.key==='Escape')document.getElementById('closeReader').click();
+});
+window.addEventListener('hashchange',route);route();
 </script></body></html>
