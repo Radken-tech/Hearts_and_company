@@ -5,6 +5,7 @@ A mobile-friendly comic library following Max, Emma, Kenny, Njoki, Diana, and Ne
 - Season One: Issues 001–020.
 - Season Two: Issues 021–030.
 - Season Three: Issues 031–040.
+- Season Four: Issues 041–050.
 - Published issue cards show their cover art and open a four-page reader. Unpublished issues appear as previews without artwork.
 
 ## Read the comic

@@ -26,8 +26,8 @@ def check():
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(url, wait_until="domcontentloaded")
-                expect(page.locator("#issueGrid article")).to_have_count(40)
-                expect(page.get_by_role("heading", name="Issue 040 · Open Again")).to_be_visible()
+                expect(page.locator("#issueGrid article")).to_have_count(50)
+                expect(page.get_by_role("heading", name="Issue 050 · Same Time Next Week")).to_be_visible()
                 assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth"), "mobile overflow"
                 link = page.get_by_role("link", name="Read issue 001: The Interview")
                 card = link.locator("..")
@@ -51,7 +51,7 @@ def check():
                 expect(link).to_be_focused()
                 page.goto(url+"#issue-1")
                 expect(page.locator("#readerTitle")).to_have_text("Issue 001 · The Interview")
-                preview = page.get_by_role("link", name="Preview issue 040: Open Again")
+                preview = page.get_by_role("link", name="Preview issue 050: Same Time Next Week")
                 if preview.count():
                     preview.click()
                     expect(page.locator("#pageLabel")).to_have_text("Preview only")
