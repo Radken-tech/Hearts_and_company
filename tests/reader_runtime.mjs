@@ -37,7 +37,7 @@ const document={getElementById:(id)=>ids[id],createElement:(tag)=>new Element(ta
 const window={addEventListener:(k,f)=>{on[k]=f}};
 const history={replaceState:(a,b,hash)=>{location.hash=hash}};
 vm.runInNewContext(script,{location,document,window,history});
-assert.equal(ids.issueGrid.children.length,30);
+assert.equal(ids.issueGrid.children.length,40);
 assert.equal(ids.issueGrid.children[0].children[0].children[0].src,"comics/001/page-01.webp");
 assert.equal(ids.readerTitle.textContent,"Issue 001 · The Interview");
 assert.equal(focused,ids.readerTitle);
@@ -59,14 +59,21 @@ assert.equal(ids.pageLabel.textContent,"Page 3 of 4");
 on.keydown({key:"Escape",target:ids.readerTitle});
 assert.equal(ids.reader.hidden,true);
 assert.equal(focused,ids.issueGrid.children[0].children[4]);
-location.hash="#issue-30";
+location.hash="#issue-40";
 on.hashchange();
-assert.match(ids.readerTitle.textContent,/Issue 030 · The Long Way Home/);
-if(ids.issueGrid.children[29].children[4].textContent==="Preview issue"){
-  assert.equal(ids.pageLabel.textContent,"Preview only");
-  assert.notEqual(ids.readerStage.children[0].tagName,"IMG");
-  assert.equal(ids.next.disabled,true);
+assert.match(ids.readerTitle.textContent,/Issue 040 · Open Again/);
+for(let i=1;i<=4;i++){
+  assert.equal(ids.pageLabel.textContent,`Page ${i} of 4`);
+  const path=ids.readerStage.children[0].src;
+  assert.equal(path,`comics/040/page-0${i}.webp`);
+  if(base){
+    const r=await fetch(new URL(path,base));
+    assert.equal(r.status,200);
+    assert.equal(r.headers.get("content-type"),"image/webp");
+  }
+  if(i<4)ids.next.click();
 }
+assert.equal(ids.next.disabled,true);
 location.hash="#issue-1";on.hashchange();
 assert.equal(ids.pageLabel.textContent,"Page 1 of 4");
 console.log("Passed catalog, actual WebP files, keyboard, page changes, focus restore, deep links and preview routing.");
