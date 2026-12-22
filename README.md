@@ -27,4 +27,4 @@ Open the site's index, choose a cover, and use **Previous** or **Next**. Arrow k
 
    Open [the local site](http://localhost:8000/) and check the cover, all four pages, and the direct issue link.
 
-This repository is separate from Radken and other projects.
+Published by Radken at https://radken-tech.github.io/Hearts_and_company/
