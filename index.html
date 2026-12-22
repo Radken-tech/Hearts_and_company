@@ -1,98 +1,238 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201333"><title>Hearts & Company | Comics</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1a1020"><title>Hearts &amp; Company | Comics</title>
+<meta name="description" content="Big hearts. Bad plans. Good friends. A comic about six friends getting into trouble in Dar es Salaam and Nairobi. Read all 50 issues free.">
+<link rel="canonical" href="https://kennyrodgers63-lgtm.github.io/Hearts_and_company/"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Hearts &amp; Company"><meta property="og:description" content="Big hearts. Bad plans. Good friends. A comic about six friends getting into trouble in Dar es Salaam and Nairobi. Read all 50 issues free."><meta property="og:url" content="https://kennyrodgers63-lgtm.github.io/Hearts_and_company/"><meta property="og:image" content="https://kennyrodgers63-lgtm.github.io/Hearts_and_company/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/bangers-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#221633;background:#fff7e8}*{box-sizing:border-box}body{margin:0}a{color:inherit}header{background:#241337;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:1.45rem;color:#ffdf55}nav{display:flex;gap:18px}nav a{text-decoration:none;font-weight:700}main{max-width:1100px;margin:auto;padding:0 22px 80px}.hero{background:linear-gradient(125deg,#ffdd4f,#ff7d63);border:4px solid #241337;border-radius:22px;box-shadow:9px 9px 0 #241337;margin:34px 0;padding:40px 30px}.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1;margin:0;text-transform:uppercase;letter-spacing:-.05em}.hero p{font-size:1.2rem;max-width:650px}h2{font-size:2rem;margin:40px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.tile{background:white;border:3px solid #241337;border-radius:14px;padding:20px;box-shadow:5px 5px 0 #241337}.cover{height:180px;background:repeating-radial-gradient(circle at 20% 30%,#ffda62 0 5px,#ffc44c 6px 12px);border:2px solid #241337;border-radius:8px;display:grid;place-items:center;font-size:2rem;font-weight:900;text-align:center}.tag{display:inline-block;background:#241337;color:white;padding:5px 10px;border-radius:20px;font-size:.78rem;font-weight:700}.button,button{background:#241337;color:white;border:2px solid #241337;border-radius:9px;padding:12px 17px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px}.button:hover,button:hover{background:#603783}button:disabled{opacity:.45;cursor:not-allowed}.muted{color:#665b69}.reader{margin-top:28px;background:white;border:3px solid #241337;border-radius:18px;padding:20px}.reader[hidden]{display:none}.reader-stage{min-height:340px;background:#fff2ca;border:3px dashed #bca76e;border-radius:12px;display:grid;place-items:center;text-align:center;padding:24px}.reader-stage img{display:block;width:100%;max-width:760px;height:auto;margin:auto}.controls{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.controls button{margin-top:0}.people .tile{border-top:12px solid #f16d65}footer{padding:25px;text-align:center;background:#241337;color:white}small{line-height:1.5}@media(max-width:480px){.hero{padding:28px 20px}nav{gap:10px}.controls{justify-content:center}}
+@font-face{font-family:Bangers;src:url(assets/fonts/bangers-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Comic Neue";font-weight:400;src:url(assets/fonts/comic-neue-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Comic Neue";font-weight:700;src:url(assets/fonts/comic-neue-latin-700-normal.woff2) format("woff2");font-display:swap}
+/* Colours are taken from the covers: masthead red to orange, caption yellow, door teal. */
+:root{--ink:#1a1020;--paper:#fff;--yellow:#ffe51f;--red:#e8432a;--orange:#ff9a3c;--teal:#0b7466;--gutter:8px;--side:clamp(16px,4vw,56px);font:400 1.125rem/1.5 "Comic Neue",system-ui,sans-serif;color:var(--ink);background:var(--paper);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}body{margin:0}body.reading{overflow:hidden}a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-family:Bangers,Impact,sans-serif;font-weight:400;line-height:1;letter-spacing:.02em;margin:0;text-wrap:balance}
+:focus-visible{outline:4px solid var(--teal);outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+header{background:var(--ink);color:#fff;padding:12px var(--side);display:flex;justify-content:space-between;align-items:center;gap:4px 24px;flex-wrap:wrap}
+header a{text-decoration:none}.brand{font:1.6rem/1 Bangers,Impact,sans-serif;letter-spacing:.03em;color:var(--yellow)}
+nav{display:flex;gap:20px;font-weight:700}nav a{padding:8px 0}nav a:hover{color:var(--yellow)}
+.button,button{font:700 1.05rem/1.2 "Comic Neue",system-ui,sans-serif;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);padding:12px 18px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.button:hover,button:hover:not(:disabled){background:#fff}button:disabled{opacity:.35;cursor:default}.button.plain{background:#fff}.button.plain:hover{background:var(--yellow)}
 
-.cover--art{height:auto;aspect-ratio:2/3;overflow:hidden;background:#fff2ca}
-.cover--art img{width:100%;height:100%;object-fit:cover;display:block}
-.tile h3{margin-bottom:8px}.tile .tag{margin-bottom:0}
-a:focus-visible,button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #9a3db2;outline-offset:3px}
-.reader-stage{padding:clamp(4px,3vw,24px)}
-@media(max-width:480px){.reader{padding:10px}main{padding-inline:14px}}
+/* The hero is laid out as a comic page: ink gutters, and every picture opens its issue. */
+.hero{background:var(--ink);padding:0 var(--gutter) var(--gutter);display:grid;gap:var(--gutter);grid-template-columns:repeat(6,1fr);grid-template-rows:minmax(400px,56vh) minmax(200px,30vh)}
+.hero>*{overflow:hidden;position:relative;min-width:0}
+.hero-title{grid-column:span 3;background:linear-gradient(160deg,var(--red),var(--orange));padding:clamp(20px,3vw,48px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.hero h1{font-size:clamp(3.6rem,8.6vw,8.5rem);line-height:.86;color:var(--yellow);-webkit-text-stroke:.085em var(--ink);paint-order:stroke fill;transform:rotate(-3deg);transform-origin:left}
+.hero h1 span{display:block;color:#fff4d6}
+.hero p{margin:0;font-weight:700;font-size:1.25rem;max-width:32ch;line-height:1.35}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.panel img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.panel{grid-column:span 2}.panel.crew{grid-column:span 3}.panel.crew img{object-position:50% 32%}.panel.goat img{object-position:50% 20%}.panel.kite img{object-position:50% 88%}
+.panel:focus-visible{outline-color:var(--yellow);outline-offset:-6px}
+.caption{position:absolute;left:0;bottom:0;background:var(--yellow);border:solid var(--ink);border-width:3px 3px 0 0;padding:5px 12px;font-weight:700;line-height:1.25}
+.panel:hover .caption{background:#fff}
+
+section{padding:clamp(48px,7vw,88px) var(--side) 0;max-width:1500px;margin:auto}
+h2{font-size:clamp(2.4rem,5vw,3.8rem)}
+.seasons{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.seasons .button{padding:9px 16px}
+.season{padding-top:48px;scroll-margin-top:0}
+.season h3{font-size:2rem;background:var(--yellow);border:3px solid var(--ink);display:inline-block;padding:8px 16px 6px}
+.season>p{max-width:60ch;margin:12px 0 22px}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 20px}
+.issue a{display:block;text-decoration:none}
+.cover{border:3px solid var(--ink);aspect-ratio:2/3;background:var(--orange);position:relative;display:grid;place-items:center;font:1.6rem Bangers,Impact,sans-serif;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover}
+.issue a:hover .cover{outline:5px solid var(--red)}
+.issue h4{margin:10px 0 0;font-size:1.1rem;line-height:1.25}.issue a:hover h4{text-decoration:underline;text-decoration-thickness:2px}
+.issue p{margin:2px 0 0;font-size:1rem;color:#5b5063}.issue .done{color:var(--teal);font-weight:700}
+
+.people>div{margin-top:24px;background:var(--ink);padding:var(--gutter);display:grid;gap:var(--gutter);grid-template-columns:repeat(6,1fr)}
+.people article{background:#fff;padding-bottom:14px}.people img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-bottom:var(--gutter) solid var(--ink)}
+.people h3{font-size:1.9rem;padding:14px 14px 4px}.people p{margin:0;padding:0 14px;font-size:1.05rem;line-height:1.4}
+#about{padding-bottom:88px}#about p{max-width:62ch;font-size:1.2rem}
+footer{background:var(--ink);color:#fff;padding:28px var(--side)}footer p{margin:0}
+
+.reader{position:fixed;inset:0;z-index:10;background:var(--ink);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
+.reader :focus-visible{outline-color:var(--yellow)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px clamp(8px,2vw,24px)}
+.bar h2{font-size:clamp(1.2rem,3vw,1.8rem);min-width:0}.bar div{display:flex;gap:8px;flex:none}
+.bar button{padding:8px 14px}.bar .quiet{background:transparent;color:#fff;border-color:#fff}.bar .quiet:hover{color:var(--ink)}
+.reader-stage{overflow:auto;display:flex;touch-action:pan-y pinch-zoom}
+.reader-stage>*{margin:auto}.reader-stage img{width:auto;height:auto;max-width:100%;max-height:100%;cursor:zoom-in}
+.reader-stage.zoom{touch-action:auto}.reader-stage.zoom img{max-width:none;max-height:none;width:180vw;cursor:zoom-out}
+@media(min-width:700px){.reader-stage.zoom img{width:min(100%,1050px)}}
+.foot button{max-width:44vw}.foot span{text-align:center;font-weight:700;white-space:nowrap}
+@media(max-width:1000px){.shelf{grid-template-columns:repeat(4,1fr)}.people>div{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){:root{--gutter:6px}.seasons{display:grid;grid-template-columns:repeat(4,1fr)}.seasons .button{padding:8px 0;justify-content:center;font-size:.95rem;white-space:nowrap}.foot button{max-width:36vw;padding:8px 12px}
+.hero{grid-template-rows:auto}.hero-title,.panel.crew{grid-column:1/-1}.hero-title{padding:28px 18px 30px}.hero h1{font-size:clamp(3.4rem,21vw,6rem)}
+.panel{aspect-ratio:1}.panel.crew{aspect-ratio:10/9}.panel:not(.crew) .caption{display:none}
+.shelf{grid-template-columns:repeat(2,1fr);gap:22px 14px}.people>div{grid-template-columns:repeat(2,1fr)}.people p{padding:0 10px}.people h3{padding:12px 10px 4px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 </style></head><body>
-<header><strong>♥ Hearts & Company</strong><nav><a href="#issues">Issues</a><a href="#characters">Characters</a><a href="#about">About</a></nav></header>
-<main><section class="hero"><span class="tag">THE COMIC UNIVERSE</span><h1>Hearts &<br>Company!</h1><p>Big hearts. Bad plans. Good friends. Follow Max, Emma, Kenny, Njoki, Diana and Neema through hilarious adventures in Dar es Salaam and Nairobi.</p><a class="button" href="#issues">Explore the comics ↓</a></section>
-<section id="issues"><h2>Comic library</h2><p class="muted">Season One covers issues 001–020. Season Two covers issues 021–030. Season Three covers issues 031–040. Season Four covers issues 041–050.</p><div class="grid" id="issueGrid"></div></section>
-<section class="reader" id="reader" hidden aria-labelledby="readerTitle"><div class="controls"><h2 id="readerTitle" tabindex="-1">Comic reader</h2><button id="closeReader" type="button">Close ✕</button></div><div class="reader-stage" id="readerStage"></div><div class="controls"><button id="prev" type="button">← Previous</button><span id="pageLabel" role="status"></span><button id="next" type="button">Next →</button></div></section>
-<section id="characters" class="people"><h2>Meet the crew</h2><div class="grid"><article class="tile"><h3>Max</h3><p>Confident and famous for three-word plans that unravel spectacularly.</p></article><article class="tile"><h3>Emma</h3><p>The playful instigator who brings unusual props and laughs hardest.</p></article><article class="tile"><h3>Kenny</h3><p>Calm, dryly funny, fond of singing, sunsets and pudding.</p></article><article class="tile"><h3>Njoki</h3><p>The thoughtful planner whose bookings sometimes go hilariously sideways.</p></article><article class="tile"><h3>Diana</h3><p>Her 'little' shortcuts often turn into the biggest adventures.</p></article><article class="tile"><h3>Neema</h3><p>Nine years old and already running the family like a government.</p></article></div></section>
-<section id="about"><h2>About the comic</h2><p><strong>Hearts & Company</strong> is a friendship-driven comedy about everyday adventures, work mishaps, family and growing relationships. There are no personified hearts; Max's inner voice appears in thought bubbles. Season One spans Issues 001–020, Season Two begins with The Shortcut, Season Three starts with The Spare Table, and Season Four follows Kenny and Njoki from Sunday Lunch. Open the comic library to see which issues are available to read.</p></section></main>
-<footer><small>© Hearts & Company · A comic in progress</small></footer>
+<header id="top"><a class="brand" href="#top">Hearts &amp; Company</a><nav aria-label="Main"><a href="#issues">Issues</a><a href="#characters">Characters</a><a href="#about">About</a></nav></header>
+<main id="main"><div class="hero">
+<div class="hero-title"><h1>Hearts&nbsp;&amp;<span>Company</span></h1><p>Big hearts. Bad plans. Good friends. Six of them, loose in Dar es Salaam and Nairobi.</p><div class="actions"><a class="button" id="startLink" href="#issue-1">Start with issue 1</a><a class="button plain" id="latestLink" href="#issues">See all issues</a></div></div>
+<a class="panel crew" href="#issue-20"><img src="assets/hero-crew.webp" alt="The whole crew squeezed into one selfie at a coach station" fetchpriority="high"><span class="caption">One photo. No spare elbows.</span></a>
+<a class="panel" href="#issue-1"><img src="assets/hero-interview.webp" alt="Max upside down in mid-backflip in an office"><span class="caption">The Interview</span></a>
+<a class="panel goat" href="#issue-7"><img src="assets/hero-goat.webp" alt="Max diving off a boat after a goat in a life jacket"><span class="caption">Goat Overboard</span></a>
+<a class="panel kite" href="#issue-12"><img src="assets/hero-kite.webp" alt="The friends on a beach under a giant purple octopus kite"><span class="caption">Kite Expectations</span></a>
+</div>
+<section id="issues"><h2>Comic library</h2><div class="seasons" id="seasonNav"></div><noscript><p>Turn on JavaScript to open the comic library.</p></noscript><div id="issueGrid"></div></section>
+<section id="characters" class="people"><h2>Meet the crew</h2><div>
+<article><img src="assets/max.webp" alt="" width="420" height="420" loading="lazy"><h3>Max</h3><p>Confident and famous for three-word plans that unravel spectacularly.</p></article>
+<article><img src="assets/emma.webp" alt="" width="420" height="420" loading="lazy"><h3>Emma</h3><p>The playful instigator who brings unusual props and laughs hardest.</p></article>
+<article><img src="assets/kenny.webp" alt="" width="420" height="420" loading="lazy"><h3>Kenny</h3><p>Calm, dryly funny, fond of singing, sunsets and pudding.</p></article>
+<article><img src="assets/njoki.webp" alt="" width="420" height="420" loading="lazy"><h3>Njoki</h3><p>The thoughtful planner whose bookings sometimes go hilariously sideways.</p></article>
+<article><img src="assets/diana.webp" alt="" width="420" height="420" loading="lazy"><h3>Diana</h3><p>Her “little” shortcuts often turn into the biggest adventures.</p></article>
+<article><img src="assets/neema.webp" alt="" width="420" height="420" loading="lazy"><h3>Neema</h3><p>Nine years old and already running the family like a government.</p></article>
+</div></section>
+<section id="about"><h2>About the comic</h2><p>Hearts &amp; Company is a friendship-driven comedy about everyday adventures, work mishaps, family and growing relationships. Each issue is four pages, so there is always time for one more.</p></section></main>
+<footer id="foot"><p>© Hearts &amp; Company. A comic in progress.</p></footer>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden><div class="bar"><h2 id="readerTitle" tabindex="-1">Comic reader</h2><div><button class="quiet" id="share" type="button">Share</button><button class="quiet" id="closeReader" type="button">Close</button></div></div><div class="reader-stage" id="readerStage"></div><div class="bar foot"><button id="prev" type="button">Previous</button><span id="pageLabel" role="status"></span><button id="next" type="button">Next</button></div></div>
 <script>
 const issues=[{"number":1,"title":"The Interview","season":1,"pages":["comics/001/page-01.webp","comics/001/page-02.webp","comics/001/page-03.webp","comics/001/page-04.webp"]},{"number":2,"title":"The Date Disaster","season":1,"pages":["comics/002/page-01.webp","comics/002/page-02.webp","comics/002/page-03.webp","comics/002/page-04.webp"]},{"number":3,"title":"The Viral Disaster","season":1,"pages":["comics/003/page-01.webp","comics/003/page-02.webp","comics/003/page-03.webp","comics/003/page-04.webp"]},{"number":4,"title":"First Day Fiasco","season":1,"pages":["comics/004/page-01.webp","comics/004/page-02.webp","comics/004/page-03.webp","comics/004/page-04.webp"]},{"number":5,"title":"Paper Jam","season":1,"pages":["comics/005/page-01.webp","comics/005/page-02.webp","comics/005/page-03.webp","comics/005/page-04.webp"]},{"number":6,"title":"The Bao Rematch","season":1,"pages":["comics/006/page-01.webp","comics/006/page-02.webp","comics/006/page-03.webp","comics/006/page-04.webp"]},{"number":7,"title":"Goat Overboard","season":1,"pages":["comics/007/page-01.webp","comics/007/page-02.webp","comics/007/page-03.webp","comics/007/page-04.webp"]},{"number":8,"title":"The Family Relay","season":1,"pages":["comics/008/page-01.webp","comics/008/page-02.webp","comics/008/page-03.webp","comics/008/page-04.webp"]},{"number":9,"title":"Mic Check","season":1,"pages":["comics/009/page-01.webp","comics/009/page-02.webp","comics/009/page-03.webp","comics/009/page-04.webp"]},{"number":10,"title":"The Mystery Menu","season":1,"pages":["comics/010/page-01.webp","comics/010/page-02.webp","comics/010/page-03.webp","comics/010/page-04.webp"]},{"number":11,"title":"The Third Floor","season":1,"pages":["comics/011/page-01.webp","comics/011/page-02.webp","comics/011/page-03.webp","comics/011/page-04.webp"]},{"number":12,"title":"Kite Expectations","season":1,"pages":["comics/012/page-01.webp","comics/012/page-02.webp","comics/012/page-03.webp","comics/012/page-04.webp"]},{"number":13,"title":"The Treasure Hunt","season":1,"pages":["comics/013/page-01.webp","comics/013/page-02.webp","comics/013/page-03.webp","comics/013/page-04.webp"]},{"number":14,"title":"Everyone in Frame","season":1,"pages":["comics/014/page-01.webp","comics/014/page-02.webp","comics/014/page-03.webp","comics/014/page-04.webp"]},{"number":15,"title":"Room for Four?","season":1,"pages":["comics/015/page-01.webp","comics/015/page-02.webp","comics/015/page-03.webp","comics/015/page-04.webp"]},{"number":16,"title":"The Slow Race","season":1,"pages":["comics/016/page-01.webp","comics/016/page-02.webp","comics/016/page-03.webp","comics/016/page-04.webp"]},{"number":17,"title":"The Seat Swap","season":1,"pages":["comics/017/page-01.webp","comics/017/page-02.webp","comics/017/page-03.webp","comics/017/page-04.webp"]},{"number":18,"title":"The Short Walk","season":1,"pages":["comics/018/page-01.webp","comics/018/page-02.webp","comics/018/page-03.webp","comics/018/page-04.webp"]},{"number":19,"title":"Basket Case","season":1,"pages":["comics/019/page-01.webp","comics/019/page-02.webp","comics/019/page-03.webp","comics/019/page-04.webp"]},{"number":20,"title":"Five Minutes Early","season":1,"pages":["comics/020/page-01.webp","comics/020/page-02.webp","comics/020/page-03.webp","comics/020/page-04.webp"]},{"number":21,"title":"The Shortcut","season":2,"pages":["comics/021/page-01.webp","comics/021/page-02.webp","comics/021/page-03.webp","comics/021/page-04.webp"]},{"number":22,"title":"The Talent Show","season":2,"pages":["comics/022/page-01.webp","comics/022/page-02.webp","comics/022/page-03.webp","comics/022/page-04.webp"]},{"number":23,"title":"The Sound Effects","season":2,"pages":["comics/023/page-01.webp","comics/023/page-02.webp","comics/023/page-03.webp","comics/023/page-04.webp"]},{"number":24,"title":"The Rain Check","season":2,"pages":["comics/024/page-01.webp","comics/024/page-02.webp","comics/024/page-03.webp","comics/024/page-04.webp"]},{"number":25,"title":"The Pudding Cup","season":2,"pages":["comics/025/page-01.webp","comics/025/page-02.webp","comics/025/page-03.webp","comics/025/page-04.webp"]},{"number":26,"title":"Two Tickets","season":2,"pages":["comics/026/page-01.webp","comics/026/page-02.webp","comics/026/page-03.webp","comics/026/page-04.webp"]},{"number":27,"title":"Keep Rolling","season":2,"pages":["comics/027/page-01.webp","comics/027/page-02.webp","comics/027/page-03.webp","comics/027/page-04.webp"]},{"number":28,"title":"The White Sheet","season":2,"pages":["comics/028/page-01.webp","comics/028/page-02.webp","comics/028/page-03.webp","comics/028/page-04.webp"]},{"number":29,"title":"Technical Difficulties","season":2,"pages":["comics/029/page-01.webp","comics/029/page-02.webp","comics/029/page-03.webp","comics/029/page-04.webp"]},{"number":30,"title":"The Long Way Home","season":2,"pages":["comics/030/page-01.webp","comics/030/page-02.webp","comics/030/page-03.webp","comics/030/page-04.webp"]},{"number":31,"title":"The Spare Table","season":3,"pages":["comics/031/page-01.webp","comics/031/page-02.webp","comics/031/page-03.webp","comics/031/page-04.webp"]},{"number":32,"title":"The Swap List","season":3,"pages":["comics/032/page-01.webp","comics/032/page-02.webp","comics/032/page-03.webp","comics/032/page-04.webp"]},{"number":33,"title":"Not for Sale","season":3,"pages":["comics/033/page-01.webp","comics/033/page-02.webp","comics/033/page-03.webp","comics/033/page-04.webp"]},{"number":34,"title":"The Test Ride","season":3,"pages":["comics/034/page-01.webp","comics/034/page-02.webp","comics/034/page-03.webp","comics/034/page-04.webp"]},{"number":35,"title":"The Other Left","season":3,"pages":["comics/035/page-01.webp","comics/035/page-02.webp","comics/035/page-03.webp","comics/035/page-04.webp"]},{"number":36,"title":"The Repair Table","season":3,"pages":["comics/036/page-01.webp","comics/036/page-02.webp","comics/036/page-03.webp","comics/036/page-04.webp"]},{"number":37,"title":"Sudden Shade","season":3,"pages":["comics/037/page-01.webp","comics/037/page-02.webp","comics/037/page-03.webp","comics/037/page-04.webp"]},{"number":38,"title":"The Last Chair","season":3,"pages":["comics/038/page-01.webp","comics/038/page-02.webp","comics/038/page-03.webp","comics/038/page-04.webp"]},{"number":39,"title":"One More Scoop","season":3,"pages":["comics/039/page-01.webp","comics/039/page-02.webp","comics/039/page-03.webp","comics/039/page-04.webp"]},{"number":40,"title":"Open Again","season":3,"pages":["comics/040/page-01.webp","comics/040/page-02.webp","comics/040/page-03.webp","comics/040/page-04.webp"]},{"number":41,"title":"Sunday Lunch","season":4,"pages":["comics/041/page-01.webp","comics/041/page-02.webp","comics/041/page-03.webp","comics/041/page-04.webp"]},{"number":42,"title":"The Leftovers","season":4,"pages":["comics/042/page-01.webp","comics/042/page-02.webp","comics/042/page-03.webp","comics/042/page-04.webp"]},{"number":43,"title":"One Hour","season":4,"pages":["comics/043/page-01.webp","comics/043/page-02.webp","comics/043/page-03.webp","comics/043/page-04.webp"]},{"number":44,"title":"Wrong Bag","season":4,"pages":["comics/044/page-01.webp","comics/044/page-02.webp","comics/044/page-03.webp","comics/044/page-04.webp"]},{"number":45,"title":"Two Versions","season":4,"pages":["comics/045/page-01.webp","comics/045/page-02.webp","comics/045/page-03.webp","comics/045/page-04.webp"]},{"number":46,"title":"A Good Call","season":4,"pages":["comics/046/page-01.webp","comics/046/page-02.webp","comics/046/page-03.webp","comics/046/page-04.webp"]},{"number":47,"title":"The Long Queue","season":4,"pages":["comics/047/page-01.webp","comics/047/page-02.webp","comics/047/page-03.webp","comics/047/page-04.webp"]},{"number":48,"title":"Rain at Six","season":4,"pages":["comics/048/page-01.webp","comics/048/page-02.webp","comics/048/page-03.webp","comics/048/page-04.webp"]},{"number":49,"title":"One Quiet Table","season":4,"pages":["comics/049/page-01.webp","comics/049/page-02.webp","comics/049/page-03.webp","comics/049/page-04.webp"]},{"number":50,"title":"Same Time Next Week","season":4,"pages":["comics/050/page-01.webp","comics/050/page-02.webp","comics/050/page-03.webp","comics/050/page-04.webp"]}];
-const grid=document.getElementById('issueGrid'),reader=document.getElementById('reader');
-const stage=document.getElementById('readerStage'),title=document.getElementById('readerTitle');
-const pageLabel=document.getElementById('pageLabel'),prev=document.getElementById('prev'),next=document.getElementById('next');
-const issueLinks=new Map();
-let current=null,page=0;
+// One line per season. Add season 5 here when it starts.
+const seasons={
+  1:'Max backflips out of a job interview and meets Emma on the way. Then come a goat overboard, a piano on the third floor and one very large kite.',
+  2:'Diana finds a shortcut, Goba holds a talent show, and a home movie ends up on a white sheet in the courtyard.',
+  3:'A spare table becomes a book swap, and the book swap becomes the Goba Book Corner.',
+  4:'Kenny and Njoki get a season to themselves, starting with Sunday lunch with her family.'
+};
+const $=id=>document.getElementById(id);
+const grid=$('issueGrid'),reader=$('reader'),stage=$('readerStage'),title=$('readerTitle');
+const pageLabel=$('pageLabel'),prev=$('prev'),next=$('next'),share=$('share');
+const issueLinks=new Map(),issueNotes=new Map();
+let current=null,page=0,resumeAt=0;
 const issueNo=issue=>String(issue.number).padStart(3,'0');
-function make(tag, className, text){const el=document.createElement(tag);if(className)el.className=className;if(text)el.textContent=text;return el}
-function unavailableCover(cover,issue){
-  cover.classList.remove('cover--art');
-  cover.textContent='ISSUE '+issueNo(issue);
+const after=issue=>issues.find(i=>i.number===issue.number+1&&i.pages.length);
+function make(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text)el.textContent=text;return el}
+
+// Reading progress stays in this browser. The site works the same if storage is blocked.
+let progress={read:[],last:null};
+try{const saved=JSON.parse(localStorage.getItem('hearts-progress'));if(saved&&Array.isArray(saved.read))progress=saved}catch(e){}
+function saveProgress(){try{localStorage.setItem('hearts-progress',JSON.stringify(progress))}catch(e){}}
+function showProgress(){
+  for(const issue of issues){
+    const note=issueNotes.get(issue.number),done=progress.read.includes(issue.number);
+    note.textContent='Issue '+issue.number+(!issue.pages.length?', coming soon':done?', read':'');
+    note.className=done?'done':'';
+  }
+  const start=$('startLink');
+  let issue=progress.last&&issues.find(i=>i.number===progress.last.issue),at=issue?progress.last.page:0;
+  if(issue&&at>=issue.pages.length-1){issue=after(issue);at=0}
+  if(issue){
+    start.href='#issue-'+issue.number;resumeLink.page=at;
+    start.textContent='Continue: '+issue.title;
+  }
 }
-for(const issue of issues){
-  const card=make('article','tile'),cover=make('div','cover');
-  if(issue.pages.length){
-    cover.classList.add('cover--art');
-    const img=make('img');img.src=issue.pages[0];img.alt=issue.title+' cover';img.loading='lazy';img.width=400;img.height=600;
-    img.addEventListener('error',()=>unavailableCover(cover,issue),{once:true});
-    cover.append(img);
-  }else{unavailableCover(cover,issue)}
-  const tag=make('p','tag','Season '+issue.season);
-  const heading=make('h3',null,'Issue '+issueNo(issue)+' · '+issue.title);
-  const note=make('p','muted',issue.pages.length?'Read online':'Artwork not yet published');
-  const link=make('a','button',issue.pages.length?'Read issue':'Preview issue');
-  link.href='#issue-'+issue.number;
-  link.setAttribute('aria-label',(issue.pages.length?'Read':'Preview')+' issue '+issueNo(issue)+': '+issue.title);
-  link.addEventListener('click',event=>{
-    if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&location.hash===link.hash){
-      event.preventDefault();openIssue(issue);
-    }
+const resumeLink={page:0};
+
+function cover(issue){
+  const box=make('div','cover');
+  if(!issue.pages.length){box.textContent='Issue '+issue.number;return box}
+  const img=make('img');img.alt='';img.loading='lazy';img.width=400;img.height=600;
+  // cover.webp is the small version. Without it, use the full first page.
+  img.src=issue.pages[0].replace('page-01','cover');
+  img.addEventListener('error',()=>{
+    if(img.src.endsWith('cover.webp'))img.src=issue.pages[0];else box.replaceChildren('Issue '+issue.number);
   });
-  issueLinks.set(issue.number,link);
-  card.append(cover,tag,heading,note,link);grid.append(card);
+  box.append(img);return box;
 }
+for(const number of [...new Set(issues.map(i=>i.season))]){
+  const block=make('div','season'),shelf=make('div','shelf');block.id='season-'+number;
+  block.append(make('h3',null,'Season '+number),make('p',null,seasons[number]||''),shelf);
+  for(const issue of issues.filter(i=>i.season===number)){
+    const card=make('article','issue'),link=make('a'),note=make('p');
+    link.href='#issue-'+issue.number;
+    link.setAttribute('aria-label',(issue.pages.length?'Read':'Preview')+' issue '+issueNo(issue)+': '+issue.title);
+    link.append(cover(issue),make('h4',null,issue.title),note);
+    issueLinks.set(issue.number,link);issueNotes.set(issue.number,note);
+    card.append(link);shelf.append(card);
+  }
+  grid.append(block);
+  const jump=make('a','button plain','Season '+number);jump.href='#season-'+number;$('seasonNav').append(jump);
+}
+const newest=issues.filter(i=>i.pages.length).pop();
+$('latestLink').href='#issue-'+newest.number;$('latestLink').textContent='Read the latest: '+newest.title;
+$('startLink').addEventListener('click',()=>{resumeAt=resumeLink.page});
+showProgress();
+
 function openIssue(issue){
-  current=issue;page=0;reader.hidden=false;
-  title.textContent='Issue '+issueNo(issue)+' · '+issue.title;
-  renderPage();title.focus({preventScroll:true});reader.scrollIntoView({block:'start'});
+  current=issue;page=Math.min(resumeAt,Math.max(0,issue.pages.length-1));resumeAt=0;
+  reader.hidden=false;document.body.classList.add('reading');
+  for(const id of ['top','main','foot'])$(id).inert=true;
+  title.textContent='Issue '+issueNo(issue)+': '+issue.title;
+  renderPage();title.focus({preventScroll:true});
 }
 function renderPage(){
-  stage.replaceChildren();
-  const pages=current.pages;
+  stage.classList.remove('zoom');stage.replaceChildren();stage.scrollTop=0;
+  const pages=current.pages,follow=after(current),last=page>=pages.length-1;
   if(!pages.length){
-    const msg=make('div');msg.append(make('h3',null,'Artwork not yet published'),make('p',null,'This issue is listed in the library, but its illustrated pages are not online.'));stage.append(msg);
-    pageLabel.textContent='Preview only';
+    stage.append(make('p',null,'This issue is not online yet.'));pageLabel.textContent='Coming soon';
   }else{
     const img=make('img');
     img.alt='Issue '+issueNo(current)+': '+current.title+', page '+(page+1);
-    img.width=760;img.height=1140;
-    img.addEventListener('error',()=>{if(img.parentElement===stage)stage.replaceChildren(make('p',null,'This page could not load. Reload to try again.'))},{once:true});
+    img.width=1050;img.height=1575;img.draggable=false;
+    img.addEventListener('error',()=>{if(img.parentElement===stage)stage.replaceChildren(make('p',null,'This page did not load. Check your connection, then reload.'))},{once:true});
     stage.append(img);img.src=pages[page];
     pageLabel.textContent='Page '+(page+1)+' of '+pages.length;
+    // Fetch the following page early so turning feels instant.
+    const ahead=last?follow&&follow.pages[0]:pages[page+1];
+    if(ahead)make('img').src=ahead;
+    progress.last={issue:current.number,page};
+    if(last&&!progress.read.includes(current.number))progress.read.push(current.number);
+    saveProgress();showProgress();
   }
-  prev.disabled=page===0;next.disabled=!pages.length||page>=pages.length-1;
+  prev.disabled=page===0;
+  next.disabled=last&&!follow;
+  next.textContent=last&&follow?'Next: '+follow.title:'Next';
 }
 function hideReader(restoreFocus=false){
   const link=current&&issueLinks.get(current.number);
-  reader.hidden=true;current=null;stage.replaceChildren();
+  reader.hidden=true;current=null;stage.replaceChildren();document.body.classList.remove('reading');
+  for(const id of ['top','main','foot'])$(id).inert=false;
   if(restoreFocus&&link)link.focus();
 }
 function route(){
   const match=/^#issue-(\d+)$/.exec(location.hash);
   const issue=match&&issues.find(i=>i.number===Number(match[1]));
-  if(issue)openIssue(issue);else hideReader();
+  if(issue)openIssue(issue);else if(current)hideReader();
 }
 prev.addEventListener('click',()=>{if(page>0){page--;renderPage()}});
-next.addEventListener('click',()=>{if(current&&page<current.pages.length-1){page++;renderPage()}});
-document.getElementById('closeReader').addEventListener('click',()=>{
-  history.replaceState(null,'','#issues');hideReader(true);
+next.addEventListener('click',()=>{
+  if(!current)return;
+  if(page<current.pages.length-1){page++;renderPage()}
+  else if(after(current))location.hash='#issue-'+after(current).number;
+});
+$('closeReader').addEventListener('click',()=>{history.replaceState(null,'','#issues');hideReader(true)});
+share.addEventListener('click',async()=>{
+  const url=location.href.split(/[?#]/)[0]+'#issue-'+current.number,text='Hearts & Company: '+current.title;
+  try{
+    if(navigator.share)await navigator.share({title:text,url});
+    else{await navigator.clipboard.writeText(url);share.textContent='Link copied';setTimeout(()=>{share.textContent='Share'},2000)}
+  }catch(e){if(e.name!=='AbortError')prompt('Copy this link:',url)}
+});
+// Tap or click a page to enlarge it. Swipe to turn.
+let touch=null,swiped=false;
+stage.addEventListener('click',event=>{if(event.target.tagName==='IMG'&&!swiped)stage.classList.toggle('zoom');swiped=false});
+stage.addEventListener('touchstart',event=>{
+  swiped=false;
+  const pinched=window.visualViewport&&window.visualViewport.scale>1.05;
+  touch=event.touches.length===1&&!pinched&&!stage.classList.contains('zoom')?event.touches[0]:null;
+},{passive:true});
+stage.addEventListener('touchend',event=>{
+  if(!touch)return;
+  const dx=event.changedTouches[0].clientX-touch.clientX,dy=event.changedTouches[0].clientY-touch.clientY;touch=null;
+  if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  swiped=true;(dx<0?next:prev).click();
 });
 document.addEventListener('keydown',event=>{
-  if(reader.hidden||!current||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)||event.target.isContentEditable)return;
+  if(reader.hidden||!current||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
   if(event.key==='ArrowLeft'&&!prev.disabled){event.preventDefault();prev.click()}
   if(event.key==='ArrowRight'&&!next.disabled){event.preventDefault();next.click()}
-  if(event.key==='Escape')document.getElementById('closeReader').click();
+  if(event.key==='Escape')$('closeReader').click();
 });
 window.addEventListener('hashchange',route);route();
 </script></body></html>

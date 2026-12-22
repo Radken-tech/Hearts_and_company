@@ -15,31 +15,39 @@ assert(script,"reader script");
 const location = {hash:"#issue-1"};
 const on = {};
 let focused = null;
+const ids = {};
 class Element {
   constructor(tag) {
     this.tagName=tag.toUpperCase();
     this.children=[];this.attrs={};this.events={};this.textContent="";
-    this.classList={add:(c)=>{this.className+=" "+c},remove:(c)=>{this.className=this.className.split(/\s+/).filter(x=>x!==c).join(" ")}};
+    this.classList={contains:(c)=>this.className.split(/\s+/).includes(c),add:(c)=>{this.className+=" "+c},remove:(c)=>{this.className=this.className.split(/\s+/).filter(x=>x!==c).join(" ")}};
     this.className="";
   }
   append(...items){this.children.push(...items);for (const x of items) x.parentElement=this;}
   replaceChildren(...items){for(const x of this.children)x.parentElement=null;this.children=[];this.append(...items);}
   setAttribute(k,v){this.attrs[k]=v}
   addEventListener(k,v){this.events[k]=v}
+  get id(){return this._id}
+  set id(v){this._id=v;ids[v]=this}
   focus(){focused=this}
   scrollIntoView(){}
   click(){this.events.click?.({target:this,preventDefault(){}})}
 }
-const ids={};
-for (const id of ["issueGrid","reader","readerStage","readerTitle","pageLabel","prev","next","closeReader"]) ids[id]=new Element(id==="prev"||id==="next"?"button":"div");
+for (const id of ["issueGrid","reader","readerStage","readerTitle","pageLabel","prev","next","closeReader","share","seasonNav","startLink","latestLink","top","main","foot"]) ids[id]=new Element(id==="prev"||id==="next"?"button":"div");
 ids.reader.hidden=true;
-const document={getElementById:(id)=>ids[id],createElement:(tag)=>new Element(tag),addEventListener:(k,f)=>{on[k]=f}};
+const document={body:new Element("body"),getElementById:(id)=>ids[id],createElement:(tag)=>new Element(tag),addEventListener:(k,f)=>{on[k]=f}};
 const window={addEventListener:(k,f)=>{on[k]=f}};
 const history={replaceState:(a,b,hash)=>{location.hash=hash}};
 vm.runInNewContext(script,{location,document,window,history});
-assert.equal(ids.issueGrid.children.length,50);
-assert.equal(ids.issueGrid.children[0].children[0].children[0].src,"comics/001/page-01.webp");
-assert.equal(ids.readerTitle.textContent,"Issue 001 · The Interview");
+const links=ids.issueGrid.children.flatMap(season=>season.children[2].children).map(card=>card.children[0]);
+assert.equal(ids.issueGrid.children.length,4);
+assert.equal(links.length,50);
+for(const [i,link] of links.entries()){
+  const src=link.children[0].children[0].src;
+  assert.equal(src,`comics/${String(i+1).padStart(3,"0")}/cover.webp`);
+  if(base)assert.equal((await fetch(new URL(src,base))).status,200);
+}
+assert.equal(ids.readerTitle.textContent,"Issue 001: The Interview");
 assert.equal(focused,ids.readerTitle);
 for(let i=1;i<=4;i++){
   assert.equal(ids.pageLabel.textContent,`Page ${i} of 4`);
@@ -53,15 +61,15 @@ for(let i=1;i<=4;i++){
   } else assert((await readFile(input+"/"+src)).subarray(8,12).equals(Buffer.from("WEBP")));
   if(i<4)ids.next.click();
 }
-assert.equal(ids.next.disabled,true);
+assert.equal(ids.next.textContent,"Next: The Date Disaster");
 on.keydown({key:"ArrowLeft",target:ids.readerTitle,preventDefault(){}});
 assert.equal(ids.pageLabel.textContent,"Page 3 of 4");
 on.keydown({key:"Escape",target:ids.readerTitle});
 assert.equal(ids.reader.hidden,true);
-assert.equal(focused,ids.issueGrid.children[0].children[4]);
+assert.equal(focused,links[0]);
 location.hash="#issue-50";
 on.hashchange();
-assert.match(ids.readerTitle.textContent,/Issue 050 · Same Time Next Week/);
+assert.match(ids.readerTitle.textContent,/Issue 050: Same Time Next Week/);
 for(let i=1;i<=4;i++){
   assert.equal(ids.pageLabel.textContent,`Page ${i} of 4`);
   const path=ids.readerStage.children[0].src;
