@@ -4,5 +4,5 @@
   art:'last-protocol/issues/',
   progressKey:'last-protocol-progress',
   seasons:{1:'The Discrepancy: a routine investigation reveals that someone is hiding an international conspiracy.'},
-  issues:[{number:1,title:'Just Another Monday',season:1,pages:16},{number:2,title:'The Missing Shipment',season:1,pages:16},{number:3,title:'Access Denied',season:1,pages:16}]
+  issues:[{number:1,title:'Just Another Monday',season:1,pages:16},{number:2,title:'The Missing Shipment',season:1,pages:16},{number:3,title:'Access Denied',season:1,pages:16},{number:4,title:'The Silent Resignation',season:1,pages:16}]
 });
