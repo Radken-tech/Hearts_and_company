@@ -40,8 +40,8 @@ const window={addEventListener:(k,f)=>{on[k]=f}};
 const history={replaceState:(a,b,hash)=>{location.hash=hash}};
 vm.runInNewContext(script,{location,document,window,history});
 const links=ids.issueGrid.children.flatMap(season=>season.children[2].children).map(card=>card.children[0]);
-assert.equal(ids.issueGrid.children.length,4);
-assert.equal(links.length,50);
+assert.equal(ids.issueGrid.children.length,5);
+assert.equal(links.length,60);
 for(const [i,link] of links.entries()){
   const src=link.children[0].children[0].src;
   assert.equal(src,`comics/${String(i+1).padStart(3,"0")}/cover.webp`);
@@ -80,6 +80,21 @@ for(let i=1;i<=4;i++){
     assert.equal(r.headers.get("content-type"),"image/webp");
   }
   if(i<4)ids.next.click();
+}
+assert.equal(ids.next.textContent,"Next: The Runaway Tent");
+ids.next.click();
+on.hashchange();
+for(let n=51;n<=60;n++){
+  assert.match(ids.readerTitle.textContent,new RegExp("Issue "+String(n).padStart(3,"0")));
+  for(let i=1;i<=10;i++){
+    assert.equal(ids.pageLabel.textContent,`Page ${i} of 10`);
+    const path=ids.readerStage.children[0].src;
+    assert.equal(path,`comics/${String(n).padStart(3,"0")}/page-${String(i).padStart(2,"0")}.webp`);
+    const bytes=base?Buffer.from(await (await fetch(new URL(path,base))).arrayBuffer()):await readFile(input+"/"+path);
+    assert(bytes.subarray(8,12).equals(Buffer.from("WEBP")));
+    if(i<10)ids.next.click();
+  }
+  if(n<60){ids.next.click();on.hashchange();}
 }
 assert.equal(ids.next.disabled,true);
 location.hash="#issue-1";on.hashchange();

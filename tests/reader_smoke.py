@@ -26,7 +26,7 @@ def check():
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(url, wait_until="domcontentloaded")
-                expect(page.locator("#issueGrid article")).to_have_count(50)
+                expect(page.locator("#issueGrid article")).to_have_count(60)
                 expect(page.get_by_role("heading", name="Same Time Next Week")).to_be_visible()
                 assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth"), "mobile overflow"
                 link = page.get_by_role("link", name="Read issue 001: The Interview")
@@ -69,6 +69,17 @@ def check():
                 expect(page.locator("#pageLabel")).to_have_text("Page 1 of 4")
                 for num in range(3):
                     page.locator("#next").click()
+                expect(page.locator("#next")).to_have_text("Next: The Runaway Tent")
+                page.locator("#next").click()
+                expect(page).to_have_url(url+"#issue-51")
+                expect(page.locator("#pageLabel")).to_have_text("Page 1 of 10")
+                for num in range(1,11):
+                    page.wait_for_function("document.querySelector('#readerStage img')?.naturalWidth > 0")
+                    expect(page.locator("#pageLabel")).to_have_text(f"Page {num} of 10")
+                    if num<10: page.locator("#next").click()
+                page.goto(url+"#issue-60")
+                for num in range(9): page.locator("#next").click()
+                expect(page.locator("#pageLabel")).to_have_text("Page 10 of 10")
                 expect(page.locator("#next")).to_be_disabled()
                 page.goto(url+"#issue-1")
                 expect(page.locator("#readerTitle")).to_have_text("Issue 001: The Interview")
