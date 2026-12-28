@@ -41,7 +41,7 @@ const history={replaceState:(a,b,hash)=>{location.hash=hash}};
 const ctx={location,document,window,history};
 vm.createContext(ctx);vm.runInContext(data,ctx);vm.runInContext(script,ctx);
 assert.equal(ids.issueGrid.children.length,1);
-assert.equal(ids.issueGrid.children[0].children[2].children.length,2);
+assert.equal(ids.issueGrid.children[0].children[2].children.length,3);
 assert.equal(ids.readerTitle.textContent,"Issue 001: Just Another Monday");
 assert.equal(ids.prev.disabled,true);
 for(let n=1;n<=16;n++){
@@ -63,6 +63,17 @@ for(let n=1;n<=16;n++){
   assert.equal(bytes.subarray(8,12).toString(),"WEBP");
   if(n<16)ids.next.click();
 }
+assert.equal(ids.next.textContent,"Next: Access Denied");
+ids.next.click();on.hashchange();
+assert.equal(ids.readerTitle.textContent,"Issue 003: Access Denied");
+for(let n=1;n<=16;n++){
+  assert.equal(ids.pageLabel.textContent,`Page ${n} of 16`);
+  const path=ids.readerStage.children[0].src;
+  assert.equal(path,`../last-protocol/issues/003/page-${String(n).padStart(2,"0")}.webp`);
+  const bytes=await readFile(root+"/"+path.slice(3));
+  assert.equal(bytes.subarray(8,12).toString(),"WEBP");
+  if(n<16)ids.next.click();
+}
 assert.equal(ids.next.disabled,true);
 on.keydown({key:"ArrowLeft",target:ids.readerTitle,preventDefault(){}});
 assert.equal(ids.pageLabel.textContent,"Page 15 of 16");
@@ -71,4 +82,4 @@ assert.equal(ids.reader.hidden,true);
 location.hash="#issue-1";on.hashchange();
 assert.equal(ids.pageLabel.textContent,"Page 1 of 16");
 assert.equal(ctx.window.RADKEN_COMICS[0].progressKey,"last-protocol-progress");
-console.log("Last Protocol: 32 pages, covers first, issue transition, navigation, close, deep link, no unfinished issue.");
+console.log("Last Protocol: 48 pages, covers first, issue transition, navigation, close, deep link, no unfinished issue.");
