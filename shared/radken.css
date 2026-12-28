@@ -1,0 +1,49 @@
+/* Radken Comics: what every page shares. Navy and gold are the Radken brand colours.
+   Each title sets its own --accent (and any extra colours) in its own page. */
+@font-face{font-family:Bangers;src:url(../assets/fonts/bangers-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bricolage;font-weight:200 800;src:url(../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-display:swap}
+:root{--ink:#0B2545;--navy-2:#13325C;--gold:#E8AA42;--accent:var(--gold);--paper:#fff;--muted:#4b5f7a;--gutter:8px;--side:clamp(16px,4vw,56px);font:450 1.0625rem/1.5 Bricolage,system-ui,sans-serif;color:var(--ink);background:var(--paper);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}body{margin:0}body.reading{overflow:hidden}a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-family:Bangers,Impact,sans-serif;font-weight:400;line-height:1;letter-spacing:.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5vw,3.8rem)}
+:focus-visible{outline:4px solid #1f6fd1;outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+header{background:var(--ink);color:#fff;padding:10px var(--side);display:flex;justify-content:space-between;align-items:center;gap:4px 24px;flex-wrap:wrap}
+header :focus-visible,footer :focus-visible{outline-color:var(--gold)}
+header a{text-decoration:none}.brand{font:1.7rem/1 Bangers,Impact,sans-serif;letter-spacing:.03em;display:flex;align-items:center;gap:12px}
+.brand svg{width:44px;height:44px}.brand b{font-weight:400;color:var(--gold)}
+nav{display:flex;gap:22px;font-weight:600}nav a{padding:10px 0}nav a:hover{color:var(--gold)}
+.button,button{font:700 1.05rem/1.2 Bricolage,system-ui,sans-serif;background:var(--accent);color:var(--ink);border:3px solid var(--ink);padding:12px 18px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.button:hover,button:hover:not(:disabled){background:#fff}button:disabled{opacity:.35;cursor:default}.button.plain{background:#fff}.button.plain:hover{background:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+section{padding:clamp(48px,7vw,88px) var(--side) 0;max-width:1500px;margin:auto}
+footer{background:var(--ink);color:#fff;padding:28px var(--side)}footer div{display:flex;align-items:center;gap:16px}footer svg{width:44px;height:44px;flex:none}footer p{margin:0}
+
+/* Library */
+.seasons{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.seasons .button{padding:9px 16px}
+.season{padding-top:48px}
+.season h3{font-size:2rem;background:var(--accent);border:3px solid var(--ink);display:inline-block;padding:8px 16px 6px}
+.season>p{max-width:60ch;margin:12px 0 22px}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 20px}
+.issue a{display:block;text-decoration:none}
+.cover{border:3px solid var(--ink);aspect-ratio:2/3;background:var(--accent);position:relative;display:grid;place-items:center;font:1.6rem Bangers,Impact,sans-serif;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover}
+.issue a:hover .cover{outline:5px solid var(--gold)}
+.issue h4{margin:10px 0 0;font-size:1.1rem;font-weight:700;line-height:1.25}.issue a:hover h4{text-decoration:underline;text-decoration-thickness:2px}
+.issue p{margin:2px 0 0;font-size:1rem;color:var(--muted)}.issue .done{color:#0b7466;font-weight:700}
+
+/* Reader */
+.reader{position:fixed;inset:0;z-index:10;background:var(--ink);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
+.reader :focus-visible{outline-color:var(--accent)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px clamp(8px,2vw,24px)}
+.bar h2{font-size:clamp(1.2rem,3vw,1.8rem);min-width:0}.bar div{display:flex;gap:8px;flex:none}
+.bar button{padding:8px 14px}.bar .quiet{background:transparent;color:#fff;border-color:#fff}.bar .quiet:hover{color:var(--ink)}
+.reader-stage{overflow:auto;display:flex;touch-action:pan-y pinch-zoom}
+.reader-stage>*{margin:auto}.reader-stage img{width:auto;height:auto;max-width:100%;max-height:100%;cursor:zoom-in}
+.reader-stage.zoom{touch-action:auto}.reader-stage.zoom img{max-width:none;max-height:none;width:180vw;cursor:zoom-out}
+@media(min-width:700px){.reader-stage.zoom img{width:min(100%,1050px)}}
+.foot button{max-width:44vw}.foot span{text-align:center;font-weight:700;white-space:nowrap}
+@media(max-width:1000px){.shelf{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){:root{--gutter:6px}.seasons{display:grid;grid-template-columns:repeat(3,1fr)}.seasons .button{padding:8px 0;justify-content:center;font-size:.95rem;white-space:nowrap}.foot button{max-width:36vw;padding:8px 12px}
+.shelf{grid-template-columns:repeat(2,1fr);gap:22px 14px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}

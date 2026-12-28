@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B2545"><title>Hearts &amp; Company | Radken Comics</title>
+<meta name="description" content="Big hearts. Bad plans. Good friends. A comic about six friends getting into trouble in Dar es Salaam and Nairobi. Read all 60 issues free.">
+<link rel="canonical" href="https://hearts-and-company.pages.dev/hearts-and-company/"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Hearts &amp; Company | Radken Comics"><meta property="og:description" content="Big hearts. Bad plans. Good friends. A comic about six friends getting into trouble in Dar es Salaam and Nairobi. Read all 60 issues free."><meta property="og:url" content="https://hearts-and-company.pages.dev/hearts-and-company/"><meta property="og:image" content="https://hearts-and-company.pages.dev/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/bangers-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/radken.css">
+<style>
+/* This title's own colours, taken from its covers: masthead red to orange, caption yellow. */
+:root{--accent:#ffe51f;--red:#e8432a;--orange:#ff9a3c}
+/* The hero is laid out as a comic page: ink gutters, and every picture opens its issue. */
+.hero{background:var(--ink);padding:0 var(--gutter) var(--gutter);display:grid;gap:var(--gutter);grid-template-columns:repeat(6,1fr);grid-template-rows:minmax(400px,56vh) minmax(200px,30vh)}
+.hero>*{overflow:hidden;position:relative;min-width:0}
+.hero-title{grid-column:span 3;background:linear-gradient(160deg,var(--red),var(--orange));padding:clamp(20px,3vw,48px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.hero h1{font-size:clamp(3.6rem,8.6vw,8.5rem);line-height:.86;color:var(--accent);-webkit-text-stroke:.085em var(--ink);paint-order:stroke fill;transform:rotate(-3deg);transform-origin:left}
+.hero h1 span{display:block;color:#fff4d6}
+.hero p{margin:0;font-weight:700;font-size:1.25rem;max-width:32ch;line-height:1.35}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.panel img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.panel{grid-column:span 2}.panel.crew{grid-column:span 3}.panel.crew img{object-position:50% 32%}.panel.goat img{object-position:50% 20%}.panel.kite img{object-position:50% 88%}
+.panel:focus-visible{outline-color:var(--accent);outline-offset:-6px}
+.caption{position:absolute;left:0;bottom:0;background:var(--accent);border:solid var(--ink);border-width:3px 3px 0 0;padding:5px 12px;font-weight:700;line-height:1.25}
+.panel:hover .caption{background:#fff}
+
+.people>div{margin-top:24px;background:var(--ink);padding:var(--gutter);display:grid;gap:var(--gutter);grid-template-columns:repeat(6,1fr)}
+.people article{background:#fff;padding-bottom:14px}.people img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-bottom:var(--gutter) solid var(--ink)}
+.people h3{font-size:1.9rem;padding:14px 14px 4px}.people p{margin:0;padding:0 14px;font-size:1.05rem;line-height:1.4}
+#about{padding-bottom:88px}#about p{max-width:62ch;font-size:1.2rem}
+@media(max-width:1000px){.people>div{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.hero{grid-template-rows:auto}.hero-title,.panel.crew{grid-column:1/-1}.hero-title{padding:28px 18px 30px}.hero h1{font-size:clamp(3.4rem,21vw,6rem)}
+.panel{aspect-ratio:1}.panel.crew{aspect-ratio:10/9}.panel:not(.crew) .caption{display:none}
+.people>div{grid-template-columns:repeat(2,1fr)}.people p{padding:0 10px}.people h3{padding:12px 10px 4px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="r-mark" viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#13325C"/><g stroke="#E8AA42" stroke-width="12" stroke-linecap="round" fill="none"><path d="M60 40V160M60 40H120L140 75L120 105H60M100 105L145 160"/></g><g fill="#fff" stroke="#E8AA42" stroke-width="7"><circle cx="60" cy="40" r="13"/><circle cx="120" cy="40" r="11"/><circle cx="140" cy="75" r="13"/><circle cx="60" cy="105" r="11"/><circle cx="60" cy="160" r="13"/><circle cx="145" cy="160" r="13"/></g></symbol></svg>
+<header id="top"><a class="brand" href="../" aria-label="Radken Comics home"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#r-mark"/></svg><span>Radken <b>Comics</b></span></a><nav aria-label="Main"><a href="../#titles">All comics</a><a href="#issues">Issues</a><a href="#characters">Characters</a></nav></header>
+<main id="main"><div class="hero">
+<div class="hero-title"><h1>Hearts&nbsp;&amp;<span>Company</span></h1><p>Big hearts. Bad plans. Good friends. Six of them, loose in Dar es Salaam and Nairobi.</p><div class="actions"><a class="button" id="startLink" href="#issue-1">Start with issue 1</a><a class="button plain" id="latestLink" href="#issues">See all issues</a></div></div>
+<a class="panel crew" href="#issue-20"><img src="../assets/hero-crew.webp" alt="The whole crew squeezed into one selfie at a coach station" fetchpriority="high"><span class="caption">One photo. No spare elbows.</span></a>
+<a class="panel" href="#issue-1"><img src="../assets/hero-interview.webp" alt="Max upside down in mid-backflip in an office"><span class="caption">The Interview</span></a>
+<a class="panel goat" href="#issue-7"><img src="../assets/hero-goat.webp" alt="Max diving off a boat after a goat in a life jacket"><span class="caption">Goat Overboard</span></a>
+<a class="panel kite" href="#issue-12"><img src="../assets/hero-kite.webp" alt="The friends on a beach under a giant purple octopus kite"><span class="caption">Kite Expectations</span></a>
+</div>
+<section id="issues"><h2>All the issues</h2><div class="seasons" id="seasonNav"></div><noscript><p>Turn on JavaScript to open the comic library.</p></noscript><div id="issueGrid"></div></section>
+<section id="characters" class="people"><h2>Meet the crew</h2><div>
+<article><img src="../assets/max.webp" alt="" width="420" height="420" loading="lazy"><h3>Max</h3><p>Confident and famous for three-word plans that unravel spectacularly.</p></article>
+<article><img src="../assets/emma.webp" alt="" width="420" height="420" loading="lazy"><h3>Emma</h3><p>The playful instigator who brings unusual props and laughs hardest.</p></article>
+<article><img src="../assets/kenny.webp" alt="" width="420" height="420" loading="lazy"><h3>Kenny</h3><p>Calm, dryly funny, fond of singing, sunsets and pudding.</p></article>
+<article><img src="../assets/njoki.webp" alt="" width="420" height="420" loading="lazy"><h3>Njoki</h3><p>The thoughtful planner whose bookings sometimes go hilariously sideways.</p></article>
+<article><img src="../assets/diana.webp" alt="" width="420" height="420" loading="lazy"><h3>Diana</h3><p>Her “little” shortcuts often turn into the biggest adventures.</p></article>
+<article><img src="../assets/neema.webp" alt="" width="420" height="420" loading="lazy"><h3>Neema</h3><p>Nine years old and already running the family like a government.</p></article>
+</div></section>
+<section id="about"><h2>About the comic</h2><p>Hearts &amp; Company is a friendship-driven comedy about everyday adventures, work mishaps, family and growing relationships. Issues run from four to ten pages, so there is always time for one more.</p></section></main>
+<footer id="foot"><div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#r-mark"/></svg><p>Radken Comics is published by <a href="https://radken.pages.dev/">Radken Consolidated</a>, Dar es Salaam.</p></div></footer>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden><div class="bar"><h2 id="readerTitle" tabindex="-1">Comic reader</h2><div><button class="quiet" id="share" type="button">Share</button><button class="quiet" id="closeReader" type="button">Close</button></div></div><div class="reader-stage" id="readerStage"></div><div class="bar foot"><button id="prev" type="button">Previous</button><span id="pageLabel" role="status"></span><button id="next" type="button">Next</button></div></div>
+<script src="issues.js"></script>
+<script src="../shared/reader.js"></script></body></html>

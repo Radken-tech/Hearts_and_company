@@ -1,4 +1,4 @@
-"""Browser smoke test for the static checkout. Run: python3 tests/reader_smoke.py."""
+"""Browser smoke test for the static checkout. Run: python3 tests/reader_smoke.py (set CHROMIUM to use an installed browser)."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -20,18 +20,28 @@ def check():
         t.start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM", "/usr/bin/chromium"), args=["--no-sandbox"])
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM"), args=["--no-sandbox"])
                 url = f"http://127.0.0.1:{server.server_port}/"
                 page = browser.new_page(viewport={"width":390,"height":844})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(url, wait_until="domcontentloaded")
+                expect(page.locator("#latestShelf article")).to_have_count(6)
+                assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth"), "home page mobile overflow"
+                # Links shared before the site held several comics still open the right issue.
+                page.goto(url+"#issue-7"); page.reload()
+                expect(page).to_have_url(url+"hearts-and-company/#issue-7")
+                expect(page.locator("#readerTitle")).to_have_text("Issue 007: Goat Overboard")
+                page.evaluate("localStorage.clear()")
+                home = url
+                url += "hearts-and-company/"
+                page.goto(url, wait_until="domcontentloaded"); page.reload()
                 expect(page.locator("#issueGrid article")).to_have_count(60)
                 expect(page.get_by_role("heading", name="Same Time Next Week")).to_be_visible()
                 assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth"), "mobile overflow"
                 link = page.get_by_role("link", name="Read issue 001: The Interview")
                 card = link.locator("..")
-                assert card.locator("img").get_attribute("src") == "comics/001/cover.webp"
+                assert card.locator("img").get_attribute("src") == "../comics/001/cover.webp"
                 link.focus()
                 link.press("Enter")
                 expect(page).to_have_url(url+"#issue-1")
@@ -39,7 +49,7 @@ def check():
                 expect(page.locator("#pageLabel")).to_have_text("Page 1 of 4")
                 expect(page.locator("#prev")).to_be_disabled()
                 for num in range(1,5):
-                    expect(page.locator("#readerStage img")).to_have_attribute("src", f"comics/001/page-{num:02d}.webp")
+                    expect(page.locator("#readerStage img")).to_have_attribute("src", f"../comics/001/page-{num:02d}.webp")
                     page.wait_for_function("document.querySelector('#readerStage img')?.naturalWidth > 0")
                     if num < 4:
                         page.keyboard.press("ArrowRight")
@@ -62,6 +72,10 @@ def check():
                 expect(resume).to_have_text("Continue: The Interview")
                 resume.click()
                 expect(page.locator("#pageLabel")).to_have_text("Page 3 of 4")
+                page.goto(home)
+                expect(page.locator("#read")).to_have_text("Continue: The Interview")
+                page.locator("#read").click()
+                expect(page.locator("#pageLabel")).to_have_text("Page 3 of 4")
                 page.locator("#readerStage img").click()
                 expect(page.locator("#readerStage")).to_have_class("reader-stage zoom")
                 page.locator("#closeReader").click()
@@ -83,19 +97,11 @@ def check():
                 expect(page.locator("#next")).to_be_disabled()
                 page.goto(url+"#issue-1")
                 expect(page.locator("#readerTitle")).to_have_text("Issue 001: The Interview")
-                preview = page.get_by_role("link", name="Preview issue 050: Same Time Next Week")
-                if preview.count():
-                    preview.click()
-                    expect(page.locator("#pageLabel")).to_have_text("Preview only")
-                    expect(page.locator("#readerStage img")).to_have_count(0)
-                    expect(page.locator("#next")).to_be_disabled()
-                    page.go_back()
-                    expect(page.locator("#readerTitle")).to_have_text("Issue 001: The Interview")
                 assert not errors, errors
                 browser.close()
         finally:
             server.shutdown()
-    print("Passed: mobile layout, issue catalog, first cover, all pages, keyboard, direct links, preview routing.")
+    print("Passed: home page, old links, mobile layout, issue catalog, all pages, keyboard, resume, direct links.")
 
 if __name__ == "__main__":
     check()
