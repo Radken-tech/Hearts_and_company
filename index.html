@@ -58,13 +58,13 @@ if(/^#(issue|season)-\d+$/.test(location.hash))location.replace('hearts-and-comp
 <section id="titles"><h2>Our comics</h2><div class="titles">
 <article class="title hearts"><div><h3>Hearts&nbsp;&amp;<span>Company</span></h3><p>Big hearts. Bad plans. Good friends. Six of them, loose in Dar es Salaam and Nairobi.</p><a class="button" id="heartsLink" href="hearts-and-company/">Open the series</a></div>
 <div class="fan" aria-hidden="true"><img src="comics/012/cover.webp" alt="" loading="lazy"><img src="comics/051/cover.webp" alt="" loading="lazy"><img src="comics/007/cover.webp" alt="" loading="lazy"></div></article>
-<!-- When the second comic is ready, replace this panel with its own (copy the one above). -->
-<article class="title next"><svg viewBox="0 0 200 280" aria-hidden="true"><g fill="none" stroke="#E8AA42" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 12"><path d="M12 12H188V268H12ZM12 74H188M12 172L188 150M112 160L104 268"/></g><g fill="#fff" stroke="#E8AA42" stroke-width="5"><circle cx="12" cy="12" r="8"/><circle cx="188" cy="12" r="8"/><circle cx="12" cy="268" r="8"/><circle cx="188" cy="268" r="8"/><circle cx="112" cy="160" r="8"/></g></svg><div><h3>Next comic on the drawing board</h3><p>A second series is being made now. It will open here.</p></div></article>
+<article class="title next"><a href="last-protocol/#issue-1" style="flex:0 0 36%;min-width:0" aria-label="Read Just Another Monday"><img src="last-protocol/issues/001/cover.webp" alt="The Last Protocol, Issue 001 cover" width="400" height="600" loading="lazy" style="width:min(100%,200px);height:auto;border:3px solid var(--gold)"></a><div><h3>The Last Protocol</h3><p>In Dar es Salaam, a routine IT investigation uncovers a conspiracy hidden in ordinary places.</p><a class="button" href="last-protocol/">Open the series</a></div></article>
 </div></section>
 <section id="latest"><h2>Latest issues</h2><noscript><p>Turn on JavaScript to see the latest issues.</p></noscript><div class="shelf" id="latestShelf"></div></section></main>
 <footer id="foot"><div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#r-mark"/></svg><p>Radken Comics is published by <a href="https://radken.pages.dev/">Radken Consolidated</a>, Dar es Salaam.</p></div></footer>
 <!-- One line per comic. -->
 <script src="hearts-and-company/issues.js"></script>
+<script src="last-protocol/issues.js"></script>
 <script>
 const no=issue=>String(issue.number).padStart(3,'0');
 const link=(series,issue)=>series.slug+'/#issue-'+issue.number;
