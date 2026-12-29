@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><script>/* The site moved to radken-comics.pages.dev: old addresses send readers to the same page there */(function(l){var h=l.hostname,p=l.pathname;if(h==='radken-tech.github.io')p=p.replace(/^\/Hearts_and_company/i,'')||'/';else if(h!=='hearts-and-company.pages.dev')return;l.replace('https://radken-comics.pages.dev'+p+l.search+l.hash)})(location)</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B2545"><title>Radken Comics</title>
-<meta name="description" content="Free comics from Dar es Salaam, made to read on your phone. Start with Hearts &amp; Company, 60 issues and counting.">
+<meta name="description" content="Free comics from Dar es Salaam, made to read on your phone. Read Hearts &amp; Company and The Last Protocol.">
 <link rel="canonical" href="https://radken-comics.pages.dev/"><link rel="icon" href="assets/radken-mark.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:title" content="Radken Comics"><meta property="og:description" content="Free comics from Dar es Salaam, made to read on your phone. Start with Hearts &amp; Company, 60 issues and counting."><meta property="og:url" content="https://radken-comics.pages.dev/"><meta property="og:image" content="https://radken-comics.pages.dev/assets/share-radken.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Radken Comics"><meta property="og:description" content="Free comics from Dar es Salaam, made to read on your phone. Read Hearts &amp; Company and The Last Protocol."><meta property="og:url" content="https://radken-comics.pages.dev/"><meta property="og:image" content="https://radken-comics.pages.dev/assets/share-radken.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/bangers-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shared/radken.css">
 <script>
@@ -24,44 +24,37 @@ if(/^#(issue|season)-\d+$/.test(location.hash))location.replace('hearts-and-comp
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 #titles{max-width:none;background:var(--gold);padding-bottom:clamp(48px,7vw,88px)}
 #titles>*{max-width:1400px;margin-left:auto;margin-right:auto}
-.titles{margin-top:28px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--gutter);background:var(--ink);padding:var(--gutter)}
-.title{padding:clamp(20px,3vw,44px);position:relative;overflow:hidden}
-.title h3{font-size:clamp(2.6rem,4.8vw,4.6rem);line-height:.9}
-.hearts{background:linear-gradient(160deg,#e8432a,#ff9a3c);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;--accent:#ffe51f}
-.hearts h3{color:#ffe51f;-webkit-text-stroke:.085em var(--ink);paint-order:stroke fill}.hearts h3 span{display:block;color:#fff4d6}
-.title p{font-size:1.15rem;margin:18px 0 22px;max-width:34ch;font-weight:600}
-.fan{position:relative;aspect-ratio:1/1;margin:0 2%}
-.fan img{position:absolute;width:62%;border:3px solid var(--ink);top:3%;left:19%}
-.fan img:nth-child(1){transform:rotate(-13deg) translate(-30%,3%)}.fan img:nth-child(2){transform:rotate(12deg) translate(30%,3%)}
-.next{background:var(--ink) linear-gradient(#ffffff14 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
-.next svg{width:150px;margin:0 auto auto;overflow:visible}.next h3{margin-top:28px;font-size:clamp(2.1rem,3vw,2.9rem)}.next p{margin-bottom:0;font-weight:450}
+.titles{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter);background:var(--ink);padding:var(--gutter)}
+/* Every comic gets the same card. Its colours come from "home" in its issues.js. */
+.title{padding:clamp(20px,2.6vw,40px);overflow:hidden;background:var(--card);color:var(--card-text);display:flex;flex-direction:column}
+.title:last-child:nth-child(odd){grid-column:1/-1}
+.title h3{font-size:clamp(2.6rem,4.4vw,4.2rem);line-height:.95;color:var(--card-title);-webkit-text-stroke:.085em var(--ink);paint-order:stroke fill}
+.title p{font-size:1.15rem;margin:14px 0 22px;max-width:36ch;font-weight:600}
+.title .actions{margin-top:auto}.title .button{background:var(--card-button)}.title .button.plain,.title .button:hover{background:#fff}.title .button.plain:hover{background:var(--card-button)}
+.title :focus-visible{outline-color:#fff}
+.fan{position:relative;width:min(88%,400px);aspect-ratio:1/.92;margin:4px auto 26px}
+.fan img{position:absolute;width:56%;height:auto;border:3px solid var(--ink);top:4%;left:22%}
+.fan img:nth-child(1){transform:rotate(-13deg) translate(-34%,3%)}.fan img:nth-child(2){transform:rotate(12deg) translate(34%,3%)}
 #latest{padding-bottom:88px;max-width:calc(1400px + 2*var(--side))}
 #latest .shelf{margin-top:24px;grid-template-columns:repeat(6,1fr)}
-@media(max-width:1000px){.titles{grid-template-columns:1fr}.next{flex-direction:row;align-items:center;gap:28px;justify-content:flex-start}.next svg{width:130px;margin:0;flex:none}.next h3{margin:0}#latest .shelf{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){#latest .shelf{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.hero>div{grid-template-columns:1fr}.hero h1{font-size:clamp(4.4rem,25vw,8rem);margin-top:14px}.hero p{margin:24px 0 18px;font-size:1.15rem}
-.hearts{grid-template-columns:1fr}.fan{order:-1;margin:0 2%}.next svg{width:92px}.next h3{font-size:2.1rem}.next p{font-size:1rem;margin-top:10px}#latest .shelf{grid-template-columns:repeat(2,1fr)}}
+.titles{grid-template-columns:1fr}#latest .shelf{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.page .line{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="r-mark" viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#13325C"/><g stroke="#E8AA42" stroke-width="12" stroke-linecap="round" fill="none"><path d="M60 40V160M60 40H120L140 75L120 105H60M100 105L145 160"/></g><g fill="#fff" stroke="#E8AA42" stroke-width="7"><circle cx="60" cy="40" r="13"/><circle cx="120" cy="40" r="11"/><circle cx="140" cy="75" r="13"/><circle cx="60" cy="105" r="11"/><circle cx="60" cy="160" r="13"/><circle cx="145" cy="160" r="13"/></g></symbol></svg>
 <header id="top"><a class="brand" href="#top" aria-label="Radken Comics home"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#r-mark"/></svg><span>Radken <b>Comics</b></span></a><nav aria-label="Main"><a href="#titles">Our comics</a><a href="#latest">Latest issues</a></nav></header>
 <main><div class="hero"><div>
-<div><h1>Radken <span>Comics</span></h1><p>Free comics from Dar es Salaam, made to read on your phone.</p><div class="actions"><a class="button" id="read" href="hearts-and-company/#issue-1">Start with issue 1</a><a class="button plain" href="#titles">See our comics</a></div></div>
-<svg class="page" viewBox="0 0 700 640" role="group" aria-label="Four panels from Hearts &amp; Company">
+<div><h1>Radken <span>Comics</span></h1><p>Free comics from Dar es Salaam, made to read on your phone.</p><div class="actions"><a class="button" href="#titles">Choose a comic</a><a class="button plain" href="#latest">See the latest issues</a></div></div>
+<svg class="page" viewBox="0 0 700 640" role="group" aria-label="Panels from our comics">
 <defs><clipPath id="a"><path d="M20 20H400L350 300L20 330Z"/></clipPath><clipPath id="b"><path d="M400 20H680V270L350 300Z"/></clipPath><clipPath id="c"><path d="M20 330L430 293L395 620H20Z"/></clipPath><clipPath id="d"><path d="M430 293L680 270V620H395Z"/></clipPath></defs>
-<a href="hearts-and-company/#issue-20" aria-label="Read Five Minutes Early"><image clip-path="url(#a)" href="assets/hero-crew.webp" x="15" y="-12" width="388" height="431" preserveAspectRatio="xMidYMid slice"/></a>
-<a href="hearts-and-company/#issue-1" aria-label="Read The Interview"><image clip-path="url(#b)" href="assets/hero-interview.webp" x="345" y="8" width="340" height="302" preserveAspectRatio="xMidYMid slice"/></a>
-<a href="hearts-and-company/#issue-7" aria-label="Read Goat Overboard"><image clip-path="url(#c)" href="assets/hero-goat.webp" x="15" y="280" width="420" height="362" preserveAspectRatio="xMidYMid slice"/></a>
-<a href="hearts-and-company/#issue-12" aria-label="Read Kite Expectations"><image clip-path="url(#d)" href="assets/hero-kite.webp" x="330" y="265" width="412" height="357" preserveAspectRatio="xMidYMid slice"/></a>
+<g id="panels"></g>
 <g pointer-events="none"><path class="line" pathLength="1" d="M20 20H680V620H20Z"/><path class="line" pathLength="1" d="M20 330L680 270"/><path class="line" pathLength="1" d="M400 20L350 300"/><path class="line" pathLength="1" d="M430 293L395 620"/>
 <g class="node"><circle cx="20" cy="20" r="12"/><circle cx="400" cy="20" r="10"/><circle cx="680" cy="20" r="12"/><circle cx="20" cy="330" r="10"/><circle cx="350" cy="300" r="12"/><circle cx="430" cy="293" r="12"/><circle cx="680" cy="270" r="10"/><circle cx="20" cy="620" r="12"/><circle cx="395" cy="620" r="10"/><circle cx="680" cy="620" r="12"/></g></g></svg>
 </div></div>
-<section id="titles"><h2>Our comics</h2><div class="titles">
-<article class="title hearts"><div><h3>Hearts&nbsp;&amp;<span>Company</span></h3><p>Big hearts. Bad plans. Good friends. Six of them, loose in Dar es Salaam and Nairobi.</p><a class="button" id="heartsLink" href="hearts-and-company/">Open the series</a></div>
-<div class="fan" aria-hidden="true"><img src="comics/012/cover.webp" alt="" loading="lazy"><img src="comics/051/cover.webp" alt="" loading="lazy"><img src="comics/007/cover.webp" alt="" loading="lazy"></div></article>
-<article class="title next"><a href="last-protocol/#issue-1" style="flex:0 0 36%;min-width:0" aria-label="Read Just Another Monday"><img src="last-protocol/issues/001/cover.webp" alt="The Last Protocol, Issue 001 cover" width="400" height="600" loading="lazy" style="width:min(100%,200px);height:auto;border:3px solid var(--gold)"></a><div><h3>The Last Protocol</h3><p>In Dar es Salaam, a routine IT investigation uncovers a conspiracy hidden in ordinary places.</p><a class="button" href="last-protocol/">Open the series</a></div></article>
-</div></section>
+<section id="titles"><h2>Our comics</h2><noscript><p><a href="hearts-and-company/">Hearts &amp; Company</a><br><a href="last-protocol/">The Last Protocol</a></p></noscript><div class="titles" id="cards"></div></section>
 <section id="latest"><h2>Latest issues</h2><noscript><p>Turn on JavaScript to see the latest issues.</p></noscript><div class="shelf" id="latestShelf"></div></section></main>
-<footer id="foot"><div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#r-mark"/></svg><p>Radken Comics is published by <a href="https://radken.pages.dev/">Radken Consolidated</a>, Dar es Salaam.</p></div></footer>
+<footer id="foot"><div><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#r-mark"/></svg><p>Radken Comics is published by <a href="https://radken.pages.dev/">Radken Consolidated</a>, Dar es Salaam.<br>We count visits by approximate city and country. We don’t save names or network addresses.</p></div></footer>
 <!-- One line per comic. -->
 <script src="hearts-and-company/issues.js"></script>
 <script src="last-protocol/issues.js"></script>
@@ -71,25 +64,43 @@ const link=(series,issue)=>series.slug+'/#issue-'+issue.number;
 const el=(tag,props,...kids)=>{const node=Object.assign(document.createElement(tag),props);node.append(...kids);return node};
 const live=RADKEN_COMICS.map(series=>({series,ready:series.issues.filter(i=>i.pages)}));
 
-// Newest six, sharing the row between comics once there is more than one.
-const each=Math.ceil(6/live.length);
-for(const {series,ready} of live)for(const issue of ready.slice(-each).reverse()){
-  const img=el('img',{src:series.art+no(issue)+'/cover.webp',alt:'',loading:'lazy',width:400,height:600});
-  document.getElementById('latestShelf').append(el('article',{className:'issue'},el('a',{href:link(series,issue)},el('div',{className:'cover'},img),el('h4',{textContent:issue.title}),el('p',{textContent:series.name+', issue '+issue.number}))));
-}
-const hearts=live.find(x=>x.series.slug==='hearts-and-company');
-document.getElementById('heartsLink').textContent='See all '+hearts.ready.length+' issues';
+// Takes one from each comic in turn, so none is favoured.
+const takeTurns=lists=>{const out=[];for(let i=0;lists.some(l=>i<l.length);i++)for(const l of lists)if(i<l.length)out.push(l[i]);return out};
 
-// Returning readers carry on where they stopped. Progress never leaves their browser.
+// The big panel: four pictures shared between the comics. With more than four comics, a different set shows each day.
+const spots=[['a',15,-12,388,431],['b',345,8,340,302],['d',330,265,412,357],['c',15,280,420,362]];
+const pictures=takeTurns(live.map(({series})=>series.home.panels.map(p=>({...p,series}))));
+const skip=live.length>4?Math.floor(Date.now()/864e5)*4%pictures.length:0;
+const svgEl=(tag,attrs)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)n.setAttribute(k,attrs[k]);return n};
+spots.forEach(([clip,x,y,width,height],i)=>{
+  const p=pictures[(i+skip)%pictures.length],issue=p.series.issues.find(n=>n.number===p.issue);
+  const a=svgEl('a',{href:link(p.series,issue),'aria-label':'Read '+p.series.name+': '+issue.title});
+  a.append(svgEl('image',{'clip-path':'url(#'+clip+')',href:p.image,x,y,width,height,preserveAspectRatio:'xMidYMid slice'}));
+  document.getElementById('panels').append(a);
+});
+
+// One equal card per comic. Returning readers carry on where they stopped. Progress never leaves their browser.
 for(const {series,ready} of live){
+  const {blurb,covers,colours}=series.home;
+  const read=el('a',{className:'button',href:link(series,ready[0]),textContent:'Start with issue 1'});
   try{
     const last=JSON.parse(localStorage.getItem(series.progressKey)).last;
     let at=ready.findIndex(i=>i.number===last.issue);
-    if(at<0)continue;
-    if(last.page>=ready[at].pages-1)at++;
-    if(!ready[at])continue;
-    const button=document.getElementById('read');
-    button.href=series.slug+'/#continue';button.textContent='Continue: '+ready[at].title;break;
+    if(at>=0&&last.page>=ready[at].pages-1)at++;
+    if(ready[at]){read.href=series.slug+'/#continue';read.textContent='Continue: '+ready[at].title}
   }catch(e){}
+  const fan=el('div',{className:'fan'},...covers.map(n=>el('img',{src:series.art+String(n).padStart(3,'0')+'/cover.webp',alt:'',loading:'lazy',width:400,height:600})));
+  fan.setAttribute('aria-hidden','true');
+  const card=el('article',{className:'title'},fan,el('h3',{textContent:series.name}),el('p',{textContent:blurb}),
+    el('div',{className:'actions'},read,el('a',{className:'button plain',href:series.slug+'/',textContent:'See all '+ready.length+' issues'})));
+  for(const [name,value] of [['--card',colours.background],['--card-text',colours.text],['--card-title',colours.title],['--card-button',colours.button]])card.style.setProperty(name,value);
+  document.getElementById('cards').append(card);
 }
-</script></body></html>
+
+// The newest issues, the same number from each comic, taking turns.
+const each=Math.max(1,Math.ceil(6/live.length));
+for(const {series,issue} of takeTurns(live.map(({series,ready})=>ready.slice(-each).reverse().map(issue=>({series,issue}))))){
+  const img=el('img',{src:series.art+no(issue)+'/cover.webp',alt:'',loading:'lazy',width:400,height:600});
+  document.getElementById('latestShelf').append(el('article',{className:'issue'},el('a',{href:link(series,issue)},el('div',{className:'cover'},img),el('h4',{textContent:issue.title}),el('p',{textContent:series.name+', issue '+issue.number}))));
+}
+</script><script src="shared/count.js"></script></body></html>

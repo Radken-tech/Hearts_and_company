@@ -27,6 +27,12 @@ def check():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(url, wait_until="domcontentloaded")
                 expect(page.locator("#latestShelf article")).to_have_count(6)
+                # Every comic gets one card and the same share of the big panel.
+                comics = page.evaluate("RADKEN_COMICS.map(c=>c.slug)")
+                expect(page.locator("#cards article")).to_have_count(len(comics))
+                panels = page.eval_on_selector_all("#panels a", "links=>links.map(a=>a.getAttribute('href').split('/')[0])")
+                shares = [panels.count(c) for c in comics]
+                assert max(shares) - min(shares) <= 1, f"big panel favours one comic: {shares}"
                 assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth"), "home page mobile overflow"
                 # Links shared before the site held several comics still open the right issue.
                 page.goto(url+"#issue-7"); page.reload()
@@ -73,8 +79,8 @@ def check():
                 resume.click()
                 expect(page.locator("#pageLabel")).to_have_text("Page 3 of 4")
                 page.goto(home)
-                expect(page.locator("#read")).to_have_text("Continue: The Interview")
-                page.locator("#read").click()
+                expect(page.locator("#cards a[href='hearts-and-company/#continue']")).to_have_text("Continue: The Interview")
+                page.locator("#cards a[href='hearts-and-company/#continue']").click()
                 expect(page.locator("#pageLabel")).to_have_text("Page 3 of 4")
                 page.locator("#readerStage img").click()
                 expect(page.locator("#readerStage")).to_have_class("reader-stage zoom")

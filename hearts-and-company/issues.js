@@ -6,6 +6,13 @@
   slug:'hearts-and-company',
   art:'comics/',
   progressKey:'hearts-progress',
+  // How the home page shows this comic: a short pitch, three covers, card colours, and pictures for the big panel.
+  home:{
+    blurb:'Big hearts. Bad plans. Good friends. Six of them, loose in Dar es Salaam and Nairobi.',
+    covers:[12,51,7],
+    colours:{background:'linear-gradient(160deg,#e8432a,#ff9a3c)',text:'#0B2545',title:'#ffe51f',button:'#ffe51f'},
+    panels:[{image:'assets/hero-crew.webp',issue:20},{image:'assets/hero-goat.webp',issue:7}]
+  },
   seasons:{
     1:'Max backflips out of a job interview and meets Emma on the way. Then come a goat overboard, a piano on the third floor and one very large kite.',
     2:'Diana finds a shortcut, Goba holds a talent show, and a home movie ends up on a white sheet in the courtyard.',

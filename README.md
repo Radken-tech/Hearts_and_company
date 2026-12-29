@@ -9,6 +9,8 @@ A free, mobile-friendly comics site by Radken. It holds several comics, each wit
 | `index.html` | Home page: all the comics, and the latest issues |
 | `hearts-and-company/` | The Hearts & Company page, and `issues.js`, its list of issues |
 | `comics/NNN/` | The Hearts & Company art |
+| `stats/` | Kenny's private visitor dashboard |
+| `functions/api/` | The visit counter and the dashboard's numbers (run on Cloudflare) |
 | `shared/` | The Radken look (`radken.css`) and the reader (`reader.js`) every comic uses |
 
 **The issue list is no longer in the home page's `index.html`.** It is in `hearts-and-company/issues.js`.
@@ -29,7 +31,12 @@ The home page, library and reader update themselves from that one line.
 1. Copy the `hearts-and-company` folder and name it after the new comic, for example `new-comic`.
 2. In its `issues.js`, set `name`, `slug` (the folder name), `art` (for example `new-comic/issues/`), a new `progressKey`, and its seasons and issues. Put the art in that `art` folder, as `NNN/page-01.webp`.
 3. In its `index.html`, change the text, pictures, cast and the colours at the top.
-4. In the home page, add its `issues.js` next to the existing one, and replace the "Next comic on the drawing board" panel with its own.
+4. In its `issues.js`, fill in `home`: a short pitch, three cover numbers, card colours, and one or two pictures for the big panel.
+5. In the home page, add its `issues.js` next to the others. Its card, panel picture and latest issues then appear by themselves, with the same space as every other comic.
+
+## Visitor counting
+
+`shared/count.js` counts visits. **Keep it as the last script on every public page**, including new comics. The numbers are saved in the Cloudflare D1 database `radken-comics-visits`, connected to the Pages project as `DB`, and shown at `/stats/`, which needs a private key. A new comic's `issues.js` should also be added to `stats/index.html` so its titles show there.
 
 ## Check it locally
 
