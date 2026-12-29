@@ -1,5 +1,7 @@
 # Radken Comics
 
+Live at **https://radken-comics.pages.dev**. Publish by pushing to the `main` branch; the old `radken-comics` branch is no longer used. The old addresses forward to the new one.
+
 A free, mobile-friendly comics site by Radken. It holds several comics, each with its own page.
 
 | Where | What it is |
