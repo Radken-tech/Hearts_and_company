@@ -4,5 +4,5 @@
   art:'last-protocol/issues/',
   progressKey:'last-protocol-progress',
   seasons:{1:'The Discrepancy: a routine investigation reveals that someone is hiding an international conspiracy.'},
-  issues:[{number:1,title:'Just Another Monday',season:1,pages:16},{number:2,title:'The Missing Shipment',season:1,pages:16},{number:3,title:'Access Denied',season:1,pages:16},{number:4,title:'The Silent Resignation',season:1,pages:16},{number:5,title:'An Unexpected Package',season:1,pages:16},{number:6,title:'The Journalist',season:1,pages:16},{number:7,title:'Someone Knows',season:1,pages:16},{number:8,title:'Across the Border',season:1,pages:16}]
+  issues:[{number:1,title:'Just Another Monday',season:1,pages:16},{number:2,title:'The Missing Shipment',season:1,pages:16},{number:3,title:'Access Denied',season:1,pages:16},{number:4,title:'The Silent Resignation',season:1,pages:16},{number:5,title:'An Unexpected Package',season:1,pages:16},{number:6,title:'The Journalist',season:1,pages:16},{number:7,title:'Someone Knows',season:1,pages:16},{number:8,title:'Across the Border',season:1,pages:16},{number:9,title:'The Man Behind the Screen',season:1,pages:16}]
 });
