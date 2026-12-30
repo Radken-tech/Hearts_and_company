@@ -42,8 +42,8 @@ main{flex:1 0 auto;display:flex;flex-direction:column}body:not(.open) .hero{flex
 <header><div class="wrap"><a class="brand" href="./" aria-label="Radken Studios home"><img src="icon.svg" alt="" width="40" height="40"><span><b>RADKEN</b><i>STUDIOS</i></span></a><a class="out" href="https://radken.pages.dev/">Radken Consolidated</a></div></header>
 <main><div class="hero"><div class="wrap"><div>
 <h1>Turn comic pages into video</h1>
-<p class="lead">Add your pages. The studio finds the scenes, reads the speech, gives each character a voice and sets it to music.</p>
-<label class="drop" id="drop"><span class="go">Add pages</span><span>or drop the images here, cover first</span><input type="file" id="pages" accept="image/*" multiple></label>
+<p class="lead">Add your pages as a PDF or pictures. The studio finds the scenes, reads the speech, gives each character a voice and sets it to music.</p>
+<label class="drop" id="drop"><span class="go">Add pages</span><span>or drop a PDF or pictures here, cover first</span><input type="file" id="pages" accept="image/*,.pdf,application/pdf" multiple></label>
 <div class="status" role="status"></div><progress max="1" value="0" hidden></progress></div>
 <svg viewBox="0 0 560 420" aria-hidden="true"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#E8AA42"/><stop offset="1" stop-color="#C9762E"/></linearGradient><clipPath id="v"><rect x="352" y="52" width="164" height="304" rx="14"/></clipPath></defs>
 <g transform="rotate(-6 150 210)"><rect x="52" y="56" width="216" height="312" rx="6" fill="#071a33"/><rect x="40" y="44" width="216" height="312" rx="6" fill="#F2F7FA"/>
@@ -96,9 +96,9 @@ function panels(d,W,H,r={x:0,y:0,w:W,h:H},depth=0){
     if(kept.length===1&&(kept[0].w<r.w||kept[0].h<r.h)){const q=kept[0],x=q.x>r.x?r.x:r.x+r.w-1,k=((r.y+(r.h>>1))*W+x)*4,v=(d[k]+d[k+1]+d[k+2])/3;if(rows||v>235||v<25)r=q}}
   return[r]}
 
-/* ---- Finding speech bubbles: big white shapes with dark lettering inside; the furthest point is the tail ---- */
+/* ---- Finding speech bubbles: big white or cream shapes with dark lettering inside; the furthest point is the tail ---- */
 function bubbles(d,W,H){const white=new Uint8Array(W*H),seen=new Uint8Array(W*H),out=[];
-  for(let i=0;i<W*H;i++)white[i]=Math.min(d[i*4],d[i*4+1],d[i*4+2])>222?1:0;
+  for(let i=0;i<W*H;i++)white[i]=d[i*4]>228&&d[i*4+1]>212&&d[i*4+2]>176?1:0; // white or cream paper
   const q=new Int32Array(W*H);
   for(let s=0;s<W*H;s++){if(!white[s]||seen[s])continue;let a=0,b=1;q[0]=s;seen[s]=1;const L={},R={};let x0=W,x1=0,y0=H,y1=0;
     while(a<b){const p=q[a++],x=p%W,y=(p/W)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(!(L[y]<=x))L[y]=x;if(!(R[y]>=x))R[y]=x;
@@ -116,14 +116,24 @@ function clean(c){const g=c.getContext('2d'),W=c.width,H=c.height,im=g.getImageD
     const thin=b/((x1-x0+1)*(y1-y0+1))<.12;if(b<30||thin||y1-y0>H*.45||x1-x0>W*.5)for(let i=0;i<b;i++)m[q[i]]=3}
   for(let i=0;i<W*H;i++)d[i*4]=d[i*4+1]=d[i*4+2]=m[i]===2?0:255;g.putImageData(im,0,0)}
 let reader;async function ocr(c){if(!reader){const T=(await import(CDN+'tesseract.js@7.0.0/dist/tesseract.esm.min.js')).default;reader=await T.createWorker('eng');await reader.setParameters({tessedit_pageseg_mode:'6'})}
-  const{data}=await reader.recognize(c);return{text:data.text.replace(/\s+/g,' ').replace(/[|]/g,'I').replace(/[_~=*^\\{}<>()®©°\/]/g,'').replace(/\s[—–-]\s/g,' ').replace(/^[^\w"'“‘¿¡(]+|[\s,—–-]+$/g,'').replace(/\s+/g,' ').trim(),sure:data.confidence}}
+  const{data}=await reader.recognize(c,{},{text:true,blocks:true});const ws=(data.blocks||[]).flatMap(b=>b.paragraphs.flatMap(p=>p.lines.flatMap(l=>l.words)));
+  /* The bubble's pointer can look like a stray letter or two: drop short marks the reader is unsure of */
+  ws.forEach((w,i)=>{if(/^[|\/\]\[l1!]$/.test(w.text)&&(!i||/[.?!]$/.test(ws[i-1].text)))w.text='I',w.confidence=80});
+  const ok=ws.filter(w=>{const n=w.text.replace(/[^a-z0-9]/gi,'').length;return n>2?true:n?w.confidence>(/^I\W*$/.test(w.text)?20:62):w.confidence>70&&!/^[.,]+$/.test(w.text)});
+  const sure=ok.length?ok.reduce((a,w)=>a+w.confidence,0)/ok.length:0;return{sure,text:ok.map(w=>w.text).join(' ').replace(/\s+/g,' ').replace(/[|]/g,'I').replace(/[_~=*^\\{}<>()®©°\/]/g,'').replace(/\s[—–-]\s/g,' ').replace(/^[^\w"'“‘¿¡(]+|[\s,—–-]+$/g,'').replace(/\s+/g,' ').trim().replace(/([.?!,”"])\s+(?!(?:OK|No|Go|Hi|Oh|Me|We|So)\b)[a-z]{1,2}$/i,'$1')}}
 
 /* Comic lettering leans; read it at a few angles and keep the reading the reader trusts most */
 async function best(c){let top={text:'',sure:0};for(const lean of[.22,.12,0]){const o=canvas(c.width+c.height*lean,c.height),g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,o.width,o.height);g.setTransform(1,0,lean,1,0,0);g.drawImage(c,0,0);const t=await ocr(o);if(t.sure>top.sure)top=t;if(top.sure>93)break}return top}
 
-async function addPages(files){if(busy)return;busy=true;files=[...files].filter(f=>f.type.startsWith('image/')).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));shots=[];
-  try{for(let n=0;n<files.length;n++){say(`Reading page ${n+1} of ${files.length}`,n/files.length);
-    const img=await createImageBitmap(files[n]),W=img.width,H=img.height,c=canvas(W,H),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
+/* Pictures open directly; a PDF is opened page by page. Anything else is named back to the person, never skipped in silence */
+async function openFiles(files){const pages=[],bad=[];for(const f of files){try{
+    if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){say(`Opening ${f.name}`,0);const P=await import(CDN+'pdfjs-dist@4.10.38/build/pdf.min.mjs');P.GlobalWorkerOptions.workerSrc=CDN+'pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+      const doc=await P.getDocument({data:await f.arrayBuffer()}).promise;for(let i=1;i<=doc.numPages;i++){say(`Opening ${f.name}: page ${i} of ${doc.numPages}`,i/doc.numPages);const p=await doc.getPage(i),v=p.getViewport({scale:1100/p.getViewport({scale:1}).width}),c=canvas(v.width,v.height);await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;pages.push(c)}doc.destroy()}
+    else pages.push(await createImageBitmap(f))}catch(e){console.warn(f.name,e);bad.push(f.name)}}return{pages,bad}}
+async function addPages(files){if(busy)return;busy=true;files=[...files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));let mute=0;
+  try{const{pages,bad}=await openFiles(files);if(!pages.length){say(bad.length?`${bad.join(', ')} could not be opened. Use a PDF, or pictures such as JPG, PNG or WebP.`:'No files were chosen.');busy=false;return}
+    shots=[];for(let n=0;n<pages.length;n++){say(`Reading page ${n+1} of ${pages.length}`,n/pages.length);
+    const img=pages[n],W=img.width,H=img.height,c=canvas(W,H),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
     const d=g.getImageData(0,0,W,H).data;let ps=panels(d,W,H);const cover=ps.length===1;
     const f=W>1100?1100/W:1,sc=canvas(W*f,H*f),sg=sc.getContext('2d',{willReadFrequently:true});sg.drawImage(img,0,0,sc.width,sc.height);
     const found=bubbles(sg.getImageData(0,0,sc.width,sc.height).data,sc.width,sc.height);
@@ -132,11 +142,11 @@ async function addPages(files){if(busy)return;busy=true;files=[...files].filter(
       if(!shot||(cover&&cy<ps[0].y))continue;
       const k=2.5,o=canvas(b.w*k+60,b.h*k+60),og=o.getContext('2d');og.fillStyle='#fff';og.fillRect(0,0,o.width,o.height);
       for(let y=0;y<b.h;y++){const l=b.L[b.y+y]+3,w=b.R[b.y+y]-l-3;if(w>0)og.drawImage(img,l/f,(b.y+y)/f,w/f,1/f,30+(l-b.x)*k,30+y*k,w*k,k+.5)}
-      clean(o);const t=await best(o);if(t.sure<45||(t.text.match(/[a-z]/gi)||[]).length<2)continue;
+      clean(o);let t;try{t=await best(o)}catch(e){console.warn(e);mute++;reader=null;continue}if(t.sure<62||(t.text.match(/[a-z]/gi)||[]).length<2)continue;
       shot.lines.push({who:'',text:t.text,cx:(cx-shot.r.x)/shot.r.w,cy:(cy-shot.r.y)/shot.r.h,fx:((cx*.45+b.tx/f*.55)-shot.r.x)/shot.r.w})}
-    if(cover){const y=ps[0].y+ps[0].h,h=H-y;if(h>H*.02){const o=canvas(W*1.5,h*1.5),og=o.getContext('2d');og.drawImage(img,0,y,W,h,0,0,o.width,o.height);const t=await ocr(o);t.text=t.text.replace(/^[B-HJ-Z] (?=[A-Z])/,'');if(t.sure>60)mine[0].lines.push({who:'Narrator',text:t.text,cx:.5,cy:1,fx:.5})}}
+    if(cover){const y=ps[0].y+ps[0].h,h=H-y;if(h>H*.02){const o=canvas(W*1.5,h*1.5),og=o.getContext('2d');og.drawImage(img,0,y,W,h,0,0,o.width,o.height);const t=await ocr(o).catch(()=>{mute++;return{text:'',sure:0}});t.text=t.text.replace(/^[B-HJ-Z] (?=[A-Z])/,'');if(t.sure>60)mine[0].lines.push({who:'Narrator',text:t.text,cx:.5,cy:1,fx:.5})}}
     mine.forEach(s=>s.lines.sort((a,b)=>(a.cx+a.cy*1.2)-(b.cx+b.cy*1.2)));shots.push(...mine)}
-    const n=shots.reduce((a,s)=>a+s.lines.length,0);say(`Found ${shots.length} scenes and ${n} lines of speech.`);now=0;$('work').hidden=!shots.length;document.body.classList.toggle('open',!!shots.length);show();if(shots.length)$('work').scrollIntoView()
+    const n=shots.reduce((a,s)=>a+s.lines.length,0);say(`Found ${shots.length} scenes and ${n} lines of speech.`+(mute?' Some speech could not be read. Check your connection and add the pages again, or type the lines in.':'')+(bad.length?` Could not open ${bad.join(', ')}.`:''));now=0;$('work').hidden=!shots.length;document.body.classList.toggle('open',!!shots.length);show();if(shots.length)$('work').scrollIntoView()
   }catch(e){console.error(e);say('That did not work: '+e.message)}busy=false;look()}
 
 /* ---- The script ---- */
@@ -239,7 +249,7 @@ $('make').onclick=async()=>{if(busy||!shots.length)return;busy=true;$('make').di
     say(`Your video is ready: ${Math.round(plan.T)} seconds.`+(mp4&&aac?'':' This browser can’t make the most widely accepted sound format; use Chrome or Edge on Windows or Mac for Instagram and WhatsApp.'));$('result').scrollIntoView({behavior:'smooth',block:'nearest'});window.studioBlob=blob
   }catch(e){console.error(e);say('The video stopped: '+e.message)}busy=false;$('make').disabled=false};
 
-$('pages').onchange=e=>addPages(e.target.files);
+$('pages').onchange=e=>{const f=[...e.target.files];e.target.value='';addPages(f)};
 const D=$('drop');D.ondragover=e=>{e.preventDefault();D.classList.add('over')};D.ondragleave=()=>D.classList.remove('over');D.ondrop=e=>{e.preventDefault();D.classList.remove('over');addPages(e.dataTransfer.files)};
 window.studio={shots:()=>shots,show,setCast:c=>{cast=c;keep()}};
 </script></body></html>
