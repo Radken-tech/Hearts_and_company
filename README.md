@@ -24,7 +24,7 @@ A free, mobile-friendly comics site by Radken. It holds several comics, each wit
 4. Run `python3 tools/make_covers.py` to make the small library cover.
 5. Run `node tests/check_issues.mjs` to confirm the list matches the art.
 
-The home page, library and reader update themselves from that one line.
+The home page, library, reader and PDF download update themselves from that one line.
 
 ## Add a new comic
 

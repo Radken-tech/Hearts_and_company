@@ -67,6 +67,7 @@ function openIssue(issue){
   reader.hidden=false;document.body.classList.add('reading');
   for(const id of ['top','main','foot'])$(id).inert=true;
   title.textContent='Issue '+issueNo(issue)+': '+issue.title;
+  download.hidden=!issue.pages;
   renderPage();title.focus({preventScroll:true});
 }
 function renderPage(){
@@ -118,6 +119,57 @@ share.addEventListener('click',async()=>{
     if(navigator.share)await navigator.share({title:text,url});
     else{await navigator.clipboard.writeText(url);share.textContent='Link copied';setTimeout(()=>{share.textContent='Share'},2000)}
   }catch(e){if(e.name!=='AbortError')prompt('Copy this link:',url)}
+});
+// Save the open issue as one PDF. It is put together in the reader's browser from the pages already online,
+// so there is no second copy of the art to store, and new issues get a download without extra work.
+const download=make('button','quiet download');download.type='button';download.title='Save this issue as a PDF';
+download.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10.5l5 5 5-5M4 20.5h16"/></svg><span>Download</span>';
+download.setAttribute('aria-label','Download this issue as a PDF');
+if(share.before)share.before(download);
+async function pageJpeg(src){
+  const response=await fetch(src);if(!response.ok)throw new Error('Page missing');
+  const url=URL.createObjectURL(await response.blob()),img=new Image();
+  try{
+    img.src=url;await img.decode();
+    const canvas=make('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    const pen=canvas.getContext('2d');pen.fillStyle='#fff';pen.fillRect(0,0,canvas.width,canvas.height);pen.drawImage(img,0,0);
+    const blob=await new Promise(done=>canvas.toBlob(done,'image/jpeg',.86));
+    return{width:canvas.width,height:canvas.height,bytes:new Uint8Array(await blob.arrayBuffer())};
+  }finally{URL.revokeObjectURL(url)}
+}
+// A PDF with one full-size picture on each page. Pages are 8 inches wide.
+function makePdf(pages,name){
+  const parts=[],offsets=[],text=new TextEncoder();let size=0;
+  const put=data=>{const bytes=typeof data==='string'?text.encode(data):data;parts.push(bytes);size+=bytes.length};
+  const object=(id,...body)=>{offsets[id]=size;put(id+' 0 obj\n');body.forEach(put);put('\nendobj\n')};
+  const titleHex='FEFF'+[...Array(name.length)].map((_,i)=>name.charCodeAt(i).toString(16).padStart(4,'0')).join('');
+  put('%PDF-1.4\n');
+  object(1,'<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</DisplayDocTitle true>>>>');
+  object(2,'<</Type/Pages/Count '+pages.length+'/Kids['+pages.map((_,i)=>4+i*3+' 0 R').join(' ')+']>>');
+  object(3,'<</Title<'+titleHex+'>/Author(Radken Comics)>>');
+  pages.forEach((p,i)=>{
+    const id=4+i*3,high=(576*p.height/p.width).toFixed(2),draw='q 576 0 0 '+high+' 0 0 cm /P Do Q';
+    object(id,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 576 '+high+']/Resources<</XObject<</P '+(id+1)+' 0 R>>>>/Contents '+(id+2)+' 0 R>>');
+    object(id+1,'<</Type/XObject/Subtype/Image/Width '+p.width+'/Height '+p.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+p.bytes.length+'>>stream\n',p.bytes,'\nendstream');
+    object(id+2,'<</Length '+draw.length+'>>stream\n'+draw+'\nendstream');
+  });
+  const start=size;
+  put('xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join(''));
+  put('trailer<</Size '+offsets.length+'/Root 1 0 R/Info 3 0 R>>\nstartxref\n'+start+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'});
+}
+download.addEventListener('click',async()=>{
+  const issue=current;if(!issue||!issue.pages)return;
+  const label=download.lastElementChild;download.disabled=true;download.classList.add('busy');
+  try{
+    const pages=[];
+    for(let n=0;n<issue.pages;n++){label.textContent=(n+1)+' of '+issue.pages;pages.push(await pageJpeg(pageSrc(issue,n)))}
+    const name=series.name+' '+issueNo(issue)+' - '+issue.title,link=make('a');
+    link.href=URL.createObjectURL(makePdf(pages,name));link.download=name.replace(/&/g,'and').replace(/[\\/:*?"<>|]/g,'')+'.pdf';
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+    label.textContent='Saved';
+  }catch(e){label.textContent='Try again'}
+  download.disabled=false;setTimeout(()=>{if(!download.disabled){label.textContent='Download';download.classList.remove('busy')}},3000);
 });
 // Tap or click a page to enlarge it. Swipe to turn.
 let touch=null,swiped=false;

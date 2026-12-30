@@ -54,6 +54,12 @@ def check():
                 expect(page.locator("#readerTitle")).to_be_focused()
                 expect(page.locator("#pageLabel")).to_have_text("Page 1 of 4")
                 expect(page.locator("#prev")).to_be_disabled()
+                # The whole issue saves as one PDF, named after the issue.
+                with page.expect_download() as saved:
+                    page.locator(".download").click()
+                assert saved.value.suggested_filename == "Hearts and Company 001 - The Interview.pdf"
+                pdf = Path(saved.value.path()).read_bytes()
+                assert pdf.startswith(b"%PDF-") and pdf.count(b"/Type/Page/") == 4, "PDF should hold every page"
                 for num in range(1,5):
                     expect(page.locator("#readerStage img")).to_have_attribute("src", f"../comics/001/page-{num:02d}.webp")
                     page.wait_for_function("document.querySelector('#readerStage img')?.naturalWidth > 0")

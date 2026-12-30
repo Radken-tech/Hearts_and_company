@@ -47,3 +47,6 @@ footer{background:var(--ink);color:#fff;padding:28px var(--side)}footer div{disp
 @media(max-width:700px){:root{--gutter:6px}.seasons{display:grid;grid-template-columns:repeat(3,1fr)}.seasons .button{padding:8px 0;justify-content:center;font-size:.95rem;white-space:nowrap}.foot button{max-width:36vw;padding:8px 12px}
 .shelf{grid-template-columns:repeat(2,1fr);gap:22px 14px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+.download{gap:8px;white-space:nowrap}.download svg{flex:none}
+/* On phones the download button is just its arrow, until there is progress to show. */
+@media(max-width:700px){.download:not(.busy) span{display:none}.download.busy svg{display:none}}
