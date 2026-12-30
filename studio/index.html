@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Comic video studio | Radken Comics</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../shared/radken.css">
+<style>
+:root{--accent:#ffe51f}
+main{max-width:1180px;margin:auto;padding:36px var(--side) 90px}
+h1{font-size:clamp(2.8rem,7vw,5rem)}main>p{max-width:60ch;font-size:1.15rem}
+.drop{display:block;border:4px dashed var(--ink);background:var(--accent);padding:clamp(28px,6vw,64px) 20px;text-align:center;cursor:pointer;margin:24px 0}
+.drop b{font:400 2rem/1.1 Bangers,Impact,sans-serif;display:block;letter-spacing:.02em}.drop.over{background:#fff}
+.drop input,.up input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within,.up:focus-within{outline:4px solid #1f6fd1;outline-offset:3px}
+.status{font-weight:700;min-height:1.6em;margin:14px 0}progress{width:100%;height:14px;accent-color:var(--ink)}
+.shot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;padding:18px 0;border-top:3px solid var(--ink)}
+.shot canvas{width:100%;height:auto;max-height:340px;object-fit:contain;object-position:left top;display:block}
+.line{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;margin-bottom:14px}.line textarea{grid-column:1/-1}
+select,textarea,input[type=text]{font:inherit;color:inherit;background:#fff;border:3px solid var(--ink);padding:9px;width:100%;min-height:46px;min-width:0}
+textarea{resize:vertical}select.ask{background:var(--accent)}.row{display:flex;gap:8px;flex-wrap:wrap}
+.small,.row button{font-size:.95rem;padding:8px 12px;min-height:44px;background:#fff}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0}.opts label,.cast label{font-weight:700}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.up{display:inline-flex;font-weight:700;border:3px solid var(--ink);padding:10px 14px;cursor:pointer}
+video{display:block;max-width:100%;max-height:78vh;background:var(--ink);margin:16px 0}h2{margin:44px 0 12px}
+@media(max-width:720px){.shot{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="44" height="44"><span>Radken <b>Comics</b></span></a></header>
+<main><h1>Comic video studio</h1>
+<p>Add the pages of an issue. The studio finds the panels, reads the speech bubbles, gives everyone a voice and makes a video with music. Your pages stay on this computer.</p>
+<label class="drop" id="drop"><b>Add comic pages</b>Drop the images here or tap to choose them. The cover goes first.<input type="file" id="pages" accept="image/*" multiple></label>
+<div class="status" id="status" role="status"></div><progress id="bar" max="1" value="0" hidden></progress>
+<div id="work" hidden>
+<h2>Check the script</h2><p>Pick who says each line, and fix any word that was misread.</p><div id="shots"></div>
+<h2>Voices</h2><div class="cast" id="cast"></div><p class="row"><button id="addChar" type="button">Add a character</button></p>
+<h2>Make the video</h2>
+<div class="opts"><label>Title on screen<input type="text" id="title" value="Hearts &amp; Company"></label>
+<label>Last screen says<input type="text" id="end" value="Read more at radken-comics.pages.dev"></label>
+<label>Shape<select id="shape"><option value="tall">Tall, for Reels, TikTok and Status</option><option value="wide">Wide, for YouTube</option><option value="square">Square, for posts</option></select></label>
+<label>Music<select id="music"><option value="happy">Cheerful</option><option value="calm">Calm</option><option value="tense">Tense</option><option value="none">No music</option></select></label></div>
+<p class="row"><label class="up"><span id="ownName">Use my own music</span><input type="file" id="own" accept="audio/*"></label></p>
+<button id="make" type="button">Make the video</button>
+<div id="result" hidden><video id="video" controls playsinline></video><a class="button" id="save" download>Download the video</a></div>
+</div></main>
+<script type="module">
+const $=id=>document.getElementById(id), CDN='https://cdn.jsdelivr.net/npm/';
+const VOICES={am_michael:'Man, warm',am_puck:'Man, lively',am_fenrir:'Man, strong',am_onyx:'Man, deep',am_liam:'Man, young',bm_george:'Man, British',bm_fable:'Man, storyteller',af_heart:'Woman, warm',af_bella:'Woman, bright',af_sarah:'Woman, calm',af_kore:'Woman, firm',af_nova:'Woman, clear',af_sky:'Girl, light',bf_emma:'Woman, British',bf_isabella:'Woman, mature'};
+let cast={Narrator:'bm_george',Kenny:'am_michael',Njoki:'af_heart',Max:'am_puck',Emma:'af_bella',Diana:'af_sarah',Neema:'af_sky'};
+try{cast=JSON.parse(localStorage.getItem('studio-cast'))||cast}catch{}
+const keep=()=>{try{localStorage.setItem('studio-cast',JSON.stringify(cast))}catch{}};
+let shots=[],ownMusic=null,busy=false;
+const say=(t,p)=>{$('status').textContent=t;$('bar').hidden=p==null;if(p!=null)$('bar').value=p};
+const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:Math.max(1,Math.round(w)),height:Math.max(1,Math.round(h))});
+
+/* ---- Finding panels: a gutter is a row (or column) that is almost one flat colour from edge to edge ---- */
+function cuts(d,W,r,rows){const n=rows?r.h:r.w,m=rows?r.w:r.h,out=[];let s=-1;
+  for(let i=0;i<n;i++){const v=[[],[],[]];
+    for(let j=0;j<m;j+=3){const x=rows?r.x+j:r.x+i,y=rows?r.y+i:r.y+j,k=(y*W+x)*4;for(let c=0;c<3;c++)v[c].push(d[k+c])}
+    const med=v.map(a=>a.slice().sort((p,q)=>p-q)[a.length>>1]);let same=0;
+    for(let j=0;j<v[0].length;j++)if(Math.max(...[0,1,2].map(c=>Math.abs(v[c][j]-med[c])))<48)same++;
+    const flat=same/v[0].length>.93;if(flat&&s<0)s=i;if(!flat&&s>=0){out.push([s,i]);s=-1}}
+  if(s>=0)out.push([s,n]);const parts=[];let p=0;for(const[a,b]of out){if(a-p>0)parts.push([p,a]);p=b}if(n-p>0)parts.push([p,n]);return parts}
+function panels(d,W,H,r={x:0,y:0,w:W,h:H},depth=0){
+  for(const rows of depth%2?[false,true]:[true,false]){
+    const big=cuts(d,W,r,rows).filter(([a,b])=>b-a>(rows?H*.1:W*.14));
+    const kept=big.map(([a,b])=>rows?{x:r.x,y:r.y+a,w:r.w,h:b-a}:{x:r.x+a,y:r.y,w:b-a,h:r.h});
+    if(kept.length>1&&depth<5)return kept.flatMap(q=>panels(d,W,H,q,depth+1));
+    if(kept.length===1&&(kept[0].w<r.w||kept[0].h<r.h)){const q=kept[0],x=q.x>r.x?r.x:r.x+r.w-1,k=((r.y+(r.h>>1))*W+x)*4,v=(d[k]+d[k+1]+d[k+2])/3;if(rows||v>235||v<25)r=q}}
+  return[r]}
+
+/* ---- Finding speech bubbles: big white shapes with dark lettering inside; the furthest point is the tail ---- */
+function bubbles(d,W,H){const white=new Uint8Array(W*H),seen=new Uint8Array(W*H),out=[];
+  for(let i=0;i<W*H;i++)white[i]=Math.min(d[i*4],d[i*4+1],d[i*4+2])>222?1:0;
+  const q=new Int32Array(W*H);
+  for(let s=0;s<W*H;s++){if(!white[s]||seen[s])continue;let a=0,b=1;q[0]=s;seen[s]=1;const L={},R={};let x0=W,x1=0,y0=H,y1=0;
+    while(a<b){const p=q[a++],x=p%W,y=(p/W)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(!(L[y]<=x))L[y]=x;if(!(R[y]>=x))R[y]=x;
+      for(const n of[x&&p-1,x<W-1&&p+1,p-W,p+W])if(n>=0&&n!==false&&n<W*H&&white[n]&&!seen[n]){seen[n]=1;q[b++]=n}}
+    let fill=0,sx=0,sy=0;for(let y=y0;y<=y1;y++){const w=R[y]-L[y]+1;fill+=w;sx+=w*(L[y]+R[y])/2;sy+=w*y}
+    const box=(x1-x0+1)*(y1-y0+1),ink=1-b/fill;if(fill<W*H*.005||fill/box<.5||ink<.04||ink>.5)continue;
+    const cx=sx/fill,cy=sy/fill;let far=0,tx=cx,ty=cy;for(let y=y0;y<=y1;y++)for(const x of[L[y],R[y]]){const e=Math.hypot((x-cx),(y-cy)*1.3);if(e>far){far=e;tx=x;ty=y}}
+    out.push({x:x0,y:y0,w:x1-x0+1,h:y1-y0+1,L,R,cx,cy,tx,ty})}
+  return out}
+/* Keep only the letters: go black and white, then rub out marks as tall as several lines (the bubble's outline) and specks */
+function clean(c){const g=c.getContext('2d'),W=c.width,H=c.height,im=g.getImageData(0,0,W,H),d=im.data,m=new Uint8Array(W*H),q=new Int32Array(W*H);
+  for(let i=0;i<W*H;i++)m[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3<130?1:0;
+  for(let s=0;s<W*H;s++){if(m[s]!==1)continue;let a=0,b=1,x0=W,x1=0,y0=H,y1=0;q[0]=s;m[s]=2;
+    while(a<b){const p=q[a++],x=p%W,y=(p/W)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(const n of[p-1,p+1,p-W,p+W])if(n>=0&&n<W*H&&m[n]===1){m[n]=2;q[b++]=n}}
+    const thin=b/((x1-x0+1)*(y1-y0+1))<.12;if(b<30||thin||y1-y0>H*.45||x1-x0>W*.5)for(let i=0;i<b;i++)m[q[i]]=3}
+  for(let i=0;i<W*H;i++)d[i*4]=d[i*4+1]=d[i*4+2]=m[i]===2?0:255;g.putImageData(im,0,0)}
+let reader;async function ocr(c){if(!reader){const T=(await import(CDN+'tesseract.js@7.0.0/dist/tesseract.esm.min.js')).default;reader=await T.createWorker('eng');await reader.setParameters({tessedit_pageseg_mode:'6'})}
+  const{data}=await reader.recognize(c);return{text:data.text.replace(/\s+/g,' ').replace(/[|]/g,'I').replace(/[_~=*^\\{}<>()®©°\/]/g,'').replace(/\s[—–-]\s/g,' ').replace(/^[^\w"'“‘¿¡(]+|[\s,—–-]+$/g,'').trim(),sure:data.confidence}}
+
+/* Comic lettering leans; read it at a few angles and keep the reading the reader trusts most */
+async function best(c){let top={text:'',sure:0};for(const lean of[.22,.12,0]){const o=canvas(c.width+c.height*lean,c.height),g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,o.width,o.height);g.setTransform(1,0,lean,1,0,0);g.drawImage(c,0,0);const t=await ocr(o);if(t.sure>top.sure)top=t;if(top.sure>93)break}return top}
+
+async function addPages(files){if(busy)return;busy=true;files=[...files].filter(f=>f.type.startsWith('image/')).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));shots=[];
+  try{for(let n=0;n<files.length;n++){say(`Reading page ${n+1} of ${files.length}`,n/files.length);
+    const img=await createImageBitmap(files[n]),W=img.width,H=img.height,c=canvas(W,H),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
+    const d=g.getImageData(0,0,W,H).data;let ps=panels(d,W,H);const cover=ps.length===1;
+    const f=W>1100?1100/W:1,sc=canvas(W*f,H*f),sg=sc.getContext('2d',{willReadFrequently:true});sg.drawImage(img,0,0,sc.width,sc.height);
+    const found=bubbles(sg.getImageData(0,0,sc.width,sc.height).data,sc.width,sc.height);
+    const mine=ps.map(r=>({img:c,r:cover?{x:0,y:0,w:W,h:H}:r,lines:[]}));
+    for(const b of found){const cx=b.cx/f,cy=b.cy/f,shot=mine.find(({r})=>cx>=r.x&&cx<=r.x+r.w&&cy>=r.y&&cy<=r.y+r.h);
+      if(!shot||(cover&&cy<ps[0].y))continue;
+      const k=2.5,o=canvas(b.w*k+60,b.h*k+60),og=o.getContext('2d');og.fillStyle='#fff';og.fillRect(0,0,o.width,o.height);
+      for(let y=0;y<b.h;y++){const l=b.L[b.y+y]+3,w=b.R[b.y+y]-l-3;if(w>0)og.drawImage(img,l/f,(b.y+y)/f,w/f,1/f,30+(l-b.x)*k,30+y*k,w*k,k+.5)}
+      clean(o);const t=await best(o);if(t.sure<45||(t.text.match(/[a-z]/gi)||[]).length<2)continue;
+      shot.lines.push({who:'',text:t.text,cx:(cx-shot.r.x)/shot.r.w,cy:(cy-shot.r.y)/shot.r.h,fx:((cx*.45+b.tx/f*.55)-shot.r.x)/shot.r.w})}
+    if(cover){const y=ps[0].y+ps[0].h,h=H-y;if(h>H*.02){const o=canvas(W*1.5,h*1.5),og=o.getContext('2d');og.drawImage(img,0,y,W,h,0,0,o.width,o.height);const t=await ocr(o);t.text=t.text.replace(/^[B-HJ-Z] (?=[A-Z])/,'');if(t.sure>60)mine[0].lines.push({who:'Narrator',text:t.text,cx:.5,cy:1,fx:.5})}}
+    mine.forEach(s=>s.lines.sort((a,b)=>(a.cx+a.cy*1.2)-(b.cx+b.cy*1.2)));shots.push(...mine)}
+    const n=shots.reduce((a,s)=>a+s.lines.length,0);say(`Found ${shots.length} panels and ${n} lines of speech.`);$('work').hidden=!shots.length;show()
+  }catch(e){console.error(e);say('That did not work: '+e.message)}busy=false}
+
+/* ---- The script ---- */
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+function show(){$('shots').replaceChildren(...shots.map((s,i)=>{const c=canvas(640,640*s.r.h/s.r.w);c.getContext('2d').drawImage(s.img,s.r.x,s.r.y,s.r.w,s.r.h,0,0,c.width,c.height);
+  const side=el('div');s.lines.forEach((l,j)=>{
+    const who=el('select',{className:l.who?'':'ask',ariaLabel:'Who says this',onchange(){l.who=this.value;this.className=l.who?'':'ask'}},el('option',{value:'',textContent:'Who says this?'}),...Object.keys(cast).map(n=>el('option',{value:n,textContent:n})));who.value=l.who;
+    const hear=el('button',{type:'button',textContent:'Hear it',onclick:()=>play(l,hear)});
+    side.append(el('div',{className:'line'},who,el('div',{className:'row'},hear,el('button',{type:'button',textContent:'Remove line',onclick(){s.lines.splice(j,1);show()}})),el('textarea',{value:l.text,rows:2,ariaLabel:'Words',oninput(){l.text=this.value}})))});
+  side.append(el('div',{className:'row'},el('button',{type:'button',textContent:'Add a line',onclick(){s.lines.push({who:'',text:'',cx:.5,cy:.5,fx:.5});show()}}),el('button',{type:'button',textContent:'Leave out this panel',onclick(){shots.splice(i,1);show()}})));
+  return el('div',{className:'shot'},c,side)}));
+  $('cast').replaceChildren(...Object.keys(cast).map(n=>{const s=el('select',{onchange(){cast[n]=this.value;keep()}},...Object.entries(VOICES).map(([v,t])=>el('option',{value:v,textContent:t})));s.value=cast[n];return el('label',{},n,s)}))}
+$('addChar').onclick=()=>{const i=el('input',{type:'text',ariaLabel:'Name',placeholder:'Name, then Enter'});i.onkeydown=e=>{if(e.key==='Enter'&&i.value.trim()){cast[i.value.trim()]='bf_isabella';keep();show();i.remove()}};$('addChar').after(i);i.focus()};
+
+/* ---- Voices: Kokoro, an open voice model, running in a worker on this computer ---- */
+let worker,jobs={},id=0;const made=new Map();
+function voice(l){const v=cast[l.who]||cast.Narrator||'bm_george',key=v+'|'+l.text;if(made.has(key))return Promise.resolve(made.get(key));
+  if(!worker){worker=new Worker(URL.createObjectURL(new Blob([`import {KokoroTTS} from '${CDN}kokoro-js@1.2.1/dist/kokoro.web.js';let m;const get=(n=0)=>KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm',progress_callback:p=>p.total>1e7&&postMessage({load:p.loaded/p.total})}).catch(async e=>{if(n>2||!/429|50\\d|fetch/.test(e.message))throw e;await new Promise(r=>setTimeout(r,15000*(n+1)));return get(n+1)});
+    onmessage=async({data:{id,text,voice}})=>{try{m=m||get().catch(e=>{m=null;throw e});
+    const a=await(await m).generate(text,{voice});postMessage({id,audio:a.audio,rate:a.sampling_rate})}catch(e){postMessage({id,error:e.message})}}`],{type:'text/javascript'})),{type:'module'});
+    worker.onmessage=({data:m})=>{if('load'in m)return say('Fetching the voices. This happens once, about 90 MB.',m.load);const j=jobs[m.id];delete jobs[m.id];m.error?j[1](Error(m.error)):j[0](m)};
+    worker.onerror=e=>{for(const k in jobs)jobs[k][1](Error('The voices could not load. Check the connection.'));jobs={};worker=null}}
+  return new Promise((ok,no)=>{jobs[++id]=[ok,no];worker.postMessage({id,text:l.text,voice:v})}).then(m=>{let a=0,b=m.audio.length;while(a<b&&Math.abs(m.audio[a])<.01)a++;while(b>a&&Math.abs(m.audio[b-1])<.01)b--;
+    const cut=m.audio.slice(Math.max(0,a-600),b+1800),buf=new AudioBuffer({length:Math.max(1,cut.length),sampleRate:m.rate});buf.copyToChannel(cut,0);made.set(key,buf);return buf})}
+async function play(l,b){if(!l.text.trim())return;b.disabled=true;const ac=new AudioContext();try{const s=ac.createBufferSource();s.buffer=await voice(l);s.connect(ac.destination);s.start();s.onended=()=>ac.close();say('')}catch(e){say(e.message)}b.disabled=false}
+
+/* ---- Sound: music written by code (so nobody else owns it), a swish between panels, a pop for each bubble ---- */
+const hz=n=>440*2**((n-69)/12);
+function pluck(o,out,t,f,len,vol,type='triangle'){const a=o.createOscillator(),g=o.createGain();a.type=type;a.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0004,t+len);a.connect(g).connect(out);a.start(t);a.stop(t+len+.02)}
+function noise(o,out,t,len,vol,f0,f1){const b=o.createBuffer(1,len*48000,48000),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=o.createBufferSource(),f=o.createBiquadFilter(),g=o.createGain();s.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+len);g.gain.setValueAtTime(.0004,t);g.gain.exponentialRampToValueAtTime(vol,t+len*.4);g.gain.exponentialRampToValueAtTime(.0004,t+len);s.connect(f).connect(g).connect(out);s.start(t)}
+const MOOD={happy:{bpm:112,ch:[[55,59,62,67],[60,64,67,72],[62,66,69,74],[60,64,67,72]],pat:[0,2,3,1,2,3,1,2],shake:1},calm:{bpm:76,ch:[[57,60,64,69],[53,57,60,65],[60,64,67,72],[55,59,62,67]],pat:[0,1,2,3,2,1,2,1]},tense:{bpm:96,ch:[[50,53,57,62],[50,53,58,62],[48,51,55,60],[45,49,52,57]],pat:[0,0,1,0,2,0,1,0]}};
+function score(o,out,name,T){const m=MOOD[name],e=30/m.bpm;for(let i=0,t=0;t<T;i++,t+=e){const bar=(i>>3)%4,c=m.ch[bar],k=i%8;
+  pluck(o,out,t,hz(c[m.pat[(k+(bar&1?3:0))%8]]+12),name==='calm'?1.1:.45,.2);if(k%4===0)pluck(o,out,t,hz(c[0]-12),.6,.42,'sine');if(k===3||k===6)pluck(o,out,t,hz(c[0]-5),.35,.22,'sine');
+  if(name==='happy'&&(k===1||k===4||k===6))[1,2,3].forEach(n=>pluck(o,out,t,hz(c[n]),.22,.07));if(m.shake)noise(o,out,t,.06,k%2?.05:.09,6500,7500)}}
+async function mix(plan){const o=new OfflineAudioContext(2,Math.ceil(plan.T*48000),48000),lim=o.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=8;const out=o.createGain();out.gain.value=.78;lim.connect(out).connect(o.destination);
+  const mg=o.createGain(),name=$('music').value,lo=.16,hi=.5;mg.connect(lim);mg.gain.setValueAtTime(hi,0);
+  for(const l of plan.lines){mg.gain.setTargetAtTime(lo,Math.max(0,l.t-.12),.07);mg.gain.setTargetAtTime(hi,l.t+l.d+.1,.2)}mg.gain.setTargetAtTime(0,plan.T-1,.3);
+  if(ownMusic){const s=o.createBufferSource();s.buffer=ownMusic;s.loop=true;s.connect(mg);s.start()}else if(name!=='none')score(o,mg,name,plan.T);
+  plan.shots.forEach((s,i)=>i&&noise(o,lim,Math.max(0,s.t-.05),.32,.22,500,3200));
+  for(const l of plan.lines){pluck(o,lim,Math.max(0,l.t-.1),620,.09,.16,'sine');const s=o.createBufferSource(),g=o.createGain();g.gain.value=1.25;s.buffer=l.buf;s.connect(g).connect(lim);s.start(l.t)}
+  return o.startRendering()}
+$('own').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const ac=new AudioContext({sampleRate:48000});ownMusic=await ac.decodeAudioData(await f.arrayBuffer());ac.close();$('ownName').textContent='Using '+f.name}catch{say('That music file could not be read.')}};
+
+/* ---- Picture ---- */
+const SHAPE={tall:{W:1080,H:1920,vw:1000,min:660,max:1230,top:250,size:62},wide:{W:1920,H:1080,vw:1800,min:640,max:740,top:120,size:56},square:{W:1080,H:1080,vw:1000,min:600,max:680,top:120,size:50}};
+const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+function prepare(S,s){const{r}=s,k=Math.max(S.vw/r.w,S.min/r.h),w=Math.min(r.w*k,S.vw),h=Math.min(r.h*k,S.max);
+  const b=canvas(S.W/4,S.H/4),bg=b.getContext('2d'),n=canvas(12,12*S.H/S.W);n.getContext('2d').drawImage(s.img,r.x,r.y,r.w,r.h,0,0,n.width,n.height);bg.filter='blur(26px)';bg.drawImage(n,-40,-40,b.width+80,b.height+80);
+  const roomX=r.w-w/k,roomY=r.h-h/k,at=f=>Math.min(1,Math.max(0,roomX?(f*r.w-w/k/2)/roomX:.5)),pts=s.lines.map(l=>at(l.fx));
+  if(!pts.length)pts.push(0,1);else if(pts.length===1)pts.unshift(Math.abs(pts[0]-.5)<.12?pts[0]-.25:1-pts[0]);
+  return{...s,k,w,h,back:b,roomX,roomY,pts:pts.map(p=>Math.min(1,Math.max(0,p))),y:S.top+(S.W<S.H?(S.max-h)*.32:(S.max-h)/2)}}
+function panel(g,S,s,t,dx=0){const u=t/s.d,n=s.pts.length-1;let p=0;
+  if(s.lines.length>1){p=s.pts[0];for(let i=1;i<=n;i++)p+=(s.pts[i]-s.pts[i-1])*ease((t-(s.lines[i].t-s.t)+.45)/.7)}else p=s.pts[0]+(s.pts[1]-s.pts[0])*ease((u-.08)/.75);
+  const z=1+.05*u,sw=s.w/s.k/z,sh=s.h/s.k/z,x=s.r.x+(s.r.w-sw)*(s.roomX?p:.5),y=s.r.y+(s.r.h-sh)*(s.roomY?ease(u*1.1):.12),X=(S.W-s.w)/2+dx;
+  g.fillStyle='#fff';g.fillRect(X-14,s.y-14,s.w+28,s.h+28);g.fillStyle='#0B2545';g.fillRect(X-8,s.y-8,s.w+16,s.h+16);g.drawImage(s.img,x,y,sw,sh,X,s.y,s.w,s.h)}
+function wrap(g,text,max){const out=[[]];let w=0;const sp=g.measureText(' ').width;for(const q of text.split(/\s+/)){const m=g.measureText(q).width;if(w&&w+m>max){out.push([]);w=0}out.at(-1).push({q,x:w,m});w+=m+sp}return out}
+function caption(g,S,l,t,y){g.font=`700 ${S.size}px Bricolage,system-ui,sans-serif`;g.textBaseline='alphabetic';g.textAlign='left';const rows=wrap(g,l.text,S.vw-100),lh=S.size*1.22,h=rows.length*lh+S.size*.7,wide=Math.max(...rows.map(r=>r.at(-1).x+r.at(-1).m)),w=wide+80,x=(S.W-w)/2;
+  const pop=ease((t-l.t+.12)/.16),s=.9+.1*pop;y=Math.min(y,S.H-h-(S.W<S.H?260:24));g.save();g.globalAlpha=pop;g.translate(S.W/2,y+h/2);g.scale(s,s);g.translate(-S.W/2,-y-h/2);
+  g.fillStyle='#0B2545';g.fillRect(x-6,y-6,w+12,h+12);g.fillStyle='#ffe51f';g.fillRect(x,y,w,h);
+  const all=l.text.replace(/\s/g,'').length;let seen=0;rows.forEach((r,i)=>{const ox=(S.W-r.at(-1).x-r.at(-1).m)/2;for(const q of r){const on=(t-l.t)/l.d*all>=seen-1;seen+=q.q.length;g.fillStyle=on?'#0B2545':'rgba(11,37,69,.42)';g.fillText(q.q,ox+q.x,y+S.size*1.18+i*lh)}});g.restore()}
+function title(g,S,text,size,y){g.font=`400 ${size}px Bangers,Impact,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const w=g.measureText(text).width;if(w>S.W-100){size*=(S.W-100)/w;g.font=`400 ${size}px Bangers,Impact,sans-serif`}g.lineWidth=size*.2;g.strokeStyle='#0B2545';g.strokeText(text,S.W/2,y);g.fillStyle='#ffe51f';g.fillText(text,S.W/2,y)}
+function draw(g,S,plan,t){let i=plan.shots.findIndex(s=>t<s.t+s.d);const last=plan.shots.at(-1),end=i<0,s=end?last:plan.shots[i],prev=plan.shots[i-1];
+  g.imageSmoothingQuality='high';g.drawImage(s.back,0,0,S.W,S.H);g.fillStyle='rgba(11,37,69,.6)';g.fillRect(0,0,S.W,S.H);
+  if(end){const u=ease((t-last.t-last.d)/.4);g.fillStyle=`rgba(11,37,69,${.9*u})`;g.fillRect(0,0,S.W,S.H);g.globalAlpha=u;title(g,S,plan.title,S.size*2.6,S.H*.42);g.font=`700 ${S.size*.82}px Bricolage,system-ui,sans-serif`;g.fillStyle='#fff';g.textAlign='center';wrap(g,plan.end,S.vw-60).forEach((r,k)=>g.fillText(r.map(q=>q.q).join(' '),S.W/2,S.H*.42+S.size*(2.6+k*1.1)));g.globalAlpha=1;return}
+  const q=t-s.t,e=i?1-(1-Math.min(1,q/.3))**3:1;if(e<1)panel(g,S,prev,prev.d,-S.W*e);panel(g,S,s,q,S.W*(1-e));
+  title(g,S,plan.title,S.W<S.H?92:64,S.W<S.H?S.top*.62:S.top*.46);
+  const l=s.lines.filter(l=>t>=l.t-.12).at(-1);if(l)caption(g,S,l,t,s.y+s.h+(S.W<S.H?70:36))}
+
+$('make').onclick=async()=>{if(busy||!shots.length)return;busy=true;$('make').disabled=true;$('result').hidden=true;
+  try{const S=SHAPE[$('shape').value],lines=shots.flatMap(s=>s.lines).filter(l=>l.text.trim());
+    const bufs=new Map();for(let i=0;i<lines.length;i++){say(`Recording line ${i+1} of ${lines.length}`,i/lines.length);bufs.set(lines[i],await voice(lines[i]))}
+    let t=0;const plan={title:$('title').value.trim(),end:$('end').value.trim(),lines:[],shots:[]};
+    for(const s of shots){let u=t+.65;const ls=s.lines.filter(l=>bufs.has(l)).map(l=>{const buf=bufs.get(l),x={...l,text:l.text.trim(),buf,t:u,d:buf.duration};u+=buf.duration+.3;plan.lines.push(x);return x});
+      const p=prepare(S,{...s,lines:ls});p.t=t;p.d=Math.max(u-t+.35,ls.length?2.4:2.6);t+=p.d;plan.shots.push(p)}
+    plan.T=t+3;await Promise.all([document.fonts.load('80px Bangers'),document.fonts.load('700 60px Bricolage')]);window.studioPlan=plan;
+    say('Mixing the sound',0);const audio=await mix(plan);
+    const M=await import(CDN+'mediabunny@1.66.8/dist/bundles/mediabunny.mjs'),size={width:S.W,height:S.H,bitrate:4e6};
+    const h264=await M.canEncodeVideo('avc',size),aac=await M.canEncodeAudio('aac',{numberOfChannels:2,sampleRate:48000,bitrate:160000});
+    const mp4=h264,out=new M.Output({format:mp4?new M.Mp4OutputFormat({fastStart:'in-memory'}):new M.WebMOutputFormat(),target:new M.BufferTarget()});
+    const c=canvas(S.W,S.H),g=c.getContext('2d',{alpha:false}),v=new M.CanvasSource(c,{codec:mp4?'avc':'vp9',bitrate:4e6}),a=new M.AudioBufferSource({codec:mp4&&aac?'aac':'opus',bitrate:160000});
+    out.addVideoTrack(v,{frameRate:30});out.addAudioTrack(a);await out.start();
+    const n=Math.floor(plan.T*30),sec=48000;
+    for(let f=0;f<n;f++){if(f%30===0){const o=f/30*sec,len=Math.min(sec,audio.length-o);if(len>0){const part=new AudioBuffer({length:len,numberOfChannels:2,sampleRate:48000});for(let k=0;k<2;k++)part.copyToChannel(audio.getChannelData(k).subarray(o,o+len),k);await a.add(part)}say(`Drawing the video: ${Math.round(f/n*100)}%`,f/n);await new Promise(r=>setTimeout(r))}
+      draw(g,S,plan,f/30);await v.add(f/30,1/30)}
+    await out.finalize();const blob=new Blob([out.target.buffer],{type:mp4?'video/mp4':'video/webm'}),url=URL.createObjectURL(blob);
+    $('video').src=url;$('save').href=url;$('save').download=(plan.title||'comic').replace(/[^\w]+/g,'-').toLowerCase()+(mp4?'.mp4':'.webm');$('result').hidden=false;
+    say(`Your video is ready: ${Math.round(plan.T)} seconds.`+(mp4&&aac?'':' This browser can’t make the most widely accepted sound format; use Chrome or Edge on Windows or Mac for Instagram and WhatsApp.'));$('result').scrollIntoView({behavior:'smooth'});window.studioBlob=blob
+  }catch(e){console.error(e);say('The video stopped: '+e.message)}busy=false;$('make').disabled=false};
+
+$('pages').onchange=e=>addPages(e.target.files);
+const D=$('drop');D.ondragover=e=>{e.preventDefault();D.classList.add('over')};D.ondragleave=()=>D.classList.remove('over');D.ondrop=e=>{e.preventDefault();D.classList.remove('over');addPages(e.dataTransfer.files)};
+window.studio={shots:()=>shots,cast,show,draw,SHAPE};
+</script></body></html>
