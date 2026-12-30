@@ -1,52 +1,83 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Radken Studios</title>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../shared/radken.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radken Studios</title><meta name="description" content="Turn comic pages into a video with voices, music and captions, in your browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--accent:#ffe51f}
-main{max-width:1180px;margin:auto;padding:36px var(--side) 90px}
-h1{font-size:clamp(2.8rem,7vw,5rem)}main>p{max-width:60ch;font-size:1.15rem}
-.drop{display:block;border:4px dashed var(--ink);background:var(--accent);padding:clamp(28px,6vw,64px) 20px;text-align:center;cursor:pointer;margin:24px 0}
-.drop b{font:400 2rem/1.1 Bangers,Impact,sans-serif;display:block;letter-spacing:.02em}.drop.over{background:#fff}
-.drop input,.up input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within,.up:focus-within{outline:4px solid #1f6fd1;outline-offset:3px}
-.status{font-weight:700;min-height:1.6em;margin:14px 0}progress{width:100%;height:14px;accent-color:var(--ink)}
-.shot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;padding:18px 0;border-top:3px solid var(--ink)}
-.shot canvas{width:100%;height:auto;max-height:340px;object-fit:contain;object-position:left top;display:block}
-.line{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;margin-bottom:14px}.line textarea{grid-column:1/-1}
-select,textarea,input[type=text]{font:inherit;color:inherit;background:#fff;border:3px solid var(--ink);padding:9px;width:100%;min-height:46px;min-width:0}
-textarea{resize:vertical}select.ask{background:var(--accent)}.row{display:flex;gap:8px;flex-wrap:wrap}
-.small,.row button{font-size:.95rem;padding:8px 12px;min-height:44px;background:#fff}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0}.opts label,.cast label{font-weight:700}
-.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.up{display:inline-flex;font-weight:700;border:3px solid var(--ink);padding:10px 14px;cursor:pointer}
-video{display:block;max-width:100%;max-height:78vh;background:var(--ink);margin:16px 0}h2{margin:44px 0 12px}
-@media(max-width:720px){.shot{grid-template-columns:minmax(0,1fr)}}
+/* Radken's own navy, gold and type, the same values as radken.pages.dev */
+:root{--navy:#0B2545;--navy2:#13325C;--gold:#E8AA42;--deep:#9A6A12;--bg:#F5F8FA;--surface:#fff;--fg:#13233A;--muted:#55657A;--line:#D9E1E8;--field:#8493A6;--tint:#FBF1DE;--on:#F2F7FA;--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--navy:#0A1C33;--deep:#F0B95A;--bg:#0C1626;--surface:#122139;--fg:#E7EEF5;--muted:#9AAABD;--line:#22344F;--field:#5D7391;--tint:#3A2E14;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:16px/1.55 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(16px,3vw)}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--navy);color:var(--on)}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+.brand{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none}.brand b{display:block;font:800 20px/1.1 var(--display);letter-spacing:.04em}.brand i{display:block;font:700 11px/1 var(--display);letter-spacing:.42em;color:var(--gold)}
+header .out{color:var(--on);font-size:14px;text-decoration:none;padding:10px 0}header .out:hover{color:var(--gold)}
+.hero{background:var(--navy);color:var(--on);overflow:hidden}.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(36px,5.4vw,62px);font-weight:800}.hero p{color:#C9D6E3;font-size:18px;margin-top:16px;max-width:48ch}.hero svg{width:100%;height:auto;display:block}
+button,.btn,.drop{font:600 15px/1.2 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.go{background:var(--gold);color:#0B2545;border:0;border-radius:8px;padding:14px 20px;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.go:hover{background:#f3bd60}.go:disabled{opacity:.5;cursor:default}
+.drop{display:flex;align-items:center;gap:16px;margin-top:28px;border:2px dashed #4A678C;border-radius:14px;padding:18px;color:var(--on);flex-wrap:wrap}.drop:hover,.drop.over{border-color:var(--gold);background:var(--navy2)}.drop span:last-of-type{font-weight:400;color:#C9D6E3}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within,.own:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.status{font-weight:500;min-height:1.5em;margin-top:14px}.hero .status{color:var(--gold)}progress{width:100%;height:8px;margin-top:8px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:var(--line)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--gold)}progress::-moz-progress-bar{background:var(--gold)}.hero progress{background:var(--navy2)}
+body.open .hero svg,body.open .hero p.lead{display:none}body.open .hero .wrap{grid-template-columns:1fr;padding-block:22px}body.open .hero h1{font-size:28px}body.open .drop{margin-top:14px;padding:12px}
+#work{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;padding-block:32px 72px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:16px}h2{font-size:26px}.head p{color:var(--deep);font-weight:600}
+.scene{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);overflow:hidden;margin-bottom:14px}.scene.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.pic{border:0;padding:0;background:#0B2545;position:relative;display:flex;align-items:center}.pic canvas{display:block;width:100%;height:auto}.pic span{position:absolute;left:10px;bottom:10px;background:#0B2545;color:#F2F7FA;border-radius:6px;padding:5px 9px;font-size:13px}.pic:focus-visible{outline-offset:-4px}
+.side{padding:14px;display:grid;gap:12px;align-content:center}.line{display:grid;gap:8px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row select{flex:1 1 140px}.none{color:var(--muted)}
+select,textarea,input[type=text]{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--field);border-radius:8px;padding:9px 11px;width:100%;min-height:44px}textarea{resize:vertical;display:block}select.ask{background:var(--tint);border-color:var(--gold);font-weight:600}
+.quiet,.own{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;font-weight:500;font-size:14px}.quiet:hover,.own:hover{border-color:var(--gold)}.quiet:disabled{opacity:.5}
+aside{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+.stage{background:#0B2545;border-radius:10px;padding:10px;display:flex;justify-content:center}.stage canvas,video{display:block;max-width:100%;max-height:min(44vh,430px);border-radius:6px}
+aside label{font-weight:600;font-size:14px;display:grid;gap:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.own{display:flex;align-items:center;cursor:pointer;overflow-wrap:anywhere}#result{display:grid;gap:12px}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:12px}.who{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}.who input{font-weight:600}
+#voices{margin-top:36px}
+main{flex:1 0 auto;display:flex;flex-direction:column}body:not(.open) .hero{flex:1;display:flex;align-items:center}.hero .wrap,#work{width:100%}footer{background:var(--navy);color:#A9BACF;font-size:14px;padding-block:28px 24px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer img{display:block;width:170px;height:auto;margin:14px auto 0}footer a{color:inherit}.seal{flex-basis:100%}
+@media(max-width:960px){#work{grid-template-columns:minmax(0,1fr)}aside{position:static;order:2}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:420px}.scene{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<header><a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="44" height="44"><span>Radken <b>Studios</b></span></a><nav aria-label="Main"><a href="../">Radken Comics</a></nav></header>
-<main><h1>Radken Studios</h1>
-<p>Turn a comic into a video. Add the pages of an issue, and the studio finds the panels, reads the speech bubbles, gives everyone a voice and makes a video with music. Your pages stay on this computer.</p>
-<label class="drop" id="drop"><b>Add comic pages</b>Drop the images here or tap to choose them. The cover goes first.<input type="file" id="pages" accept="image/*" multiple></label>
-<div class="status" id="status" role="status"></div><progress id="bar" max="1" value="0" hidden></progress>
-<div id="work" hidden>
-<h2>Check the script</h2><p>Pick who says each line, and fix any word that was misread.</p><div id="shots"></div>
-<h2>Voices</h2><div class="cast" id="cast"></div><p class="row"><button id="addChar" type="button">Add a character</button></p>
-<h2>Make the video</h2>
-<div class="opts"><label>Title on screen<input type="text" id="title" value="Hearts &amp; Company"></label>
-<label>Last screen says<input type="text" id="end" value="Read more at radken-comics.pages.dev"></label>
-<label>Shape<select id="shape"><option value="tall">Tall, for Reels, TikTok and Status</option><option value="wide">Wide, for YouTube</option><option value="square">Square, for posts</option></select></label>
-<label>Music<select id="music"><option value="happy">Cheerful</option><option value="calm">Calm</option><option value="tense">Tense</option><option value="none">No music</option></select></label></div>
-<p class="row"><label class="up"><span id="ownName">Use my own music</span><input type="file" id="own" accept="audio/*"></label></p>
-<button id="make" type="button">Make the video</button>
-<div id="result" hidden><video id="video" controls playsinline></video><a class="button" id="save" download>Download the video</a></div>
-</div></main>
+<header><div class="wrap"><a class="brand" href="./" aria-label="Radken Studios home"><img src="icon.svg" alt="" width="40" height="40"><span><b>RADKEN</b><i>STUDIOS</i></span></a><a class="out" href="https://radken.pages.dev/">Radken Consolidated</a></div></header>
+<main><div class="hero"><div class="wrap"><div>
+<h1>Turn comic pages into video</h1>
+<p class="lead">Add your pages. The studio finds the scenes, reads the speech, gives each character a voice and sets it to music.</p>
+<label class="drop" id="drop"><span class="go">Add pages</span><span>or drop the images here, cover first</span><input type="file" id="pages" accept="image/*" multiple></label>
+<div class="status" role="status"></div><progress max="1" value="0" hidden></progress></div>
+<svg viewBox="0 0 560 420" aria-hidden="true"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#E8AA42"/><stop offset="1" stop-color="#C9762E"/></linearGradient><clipPath id="v"><rect x="352" y="52" width="164" height="304" rx="14"/></clipPath></defs>
+<g transform="rotate(-6 150 210)"><rect x="52" y="56" width="216" height="312" rx="6" fill="#071a33"/><rect x="40" y="44" width="216" height="312" rx="6" fill="#F2F7FA"/>
+<rect x="54" y="58" width="188" height="88" fill="#2F5C93"/><path d="M54 146V120Q100 92 146 118T242 108V146Z" fill="#1C4475"/><circle cx="208" cy="82" r="13" fill="#E8AA42"/>
+<rect x="54" y="156" width="90" height="98" fill="#E8AA42"/><path d="M70 254Q70 216 99 216T128 254Z" fill="#0B2545"/><circle cx="99" cy="198" r="19" fill="#7A4524"/><path d="M80 196Q82 174 99 176T118 196Q108 186 99 187T80 196Z" fill="#0B2545"/>
+<rect x="154" y="156" width="88" height="98" fill="#5C89BE"/><path d="M170 254Q170 218 198 218T226 254Z" fill="#F2F7FA"/><circle cx="198" cy="200" r="18" fill="#5E3318"/><path d="M178 204Q176 178 198 178T218 204L214 192Q198 184 182 192Z" fill="#0B2545"/>
+<rect x="54" y="264" width="188" height="78" fill="#0F3A66"/><path d="M54 342V318L92 296 130 318 168 290 242 326V342Z" fill="#0A2C50"/><ellipse cx="116" cy="288" rx="44" ry="17" fill="#fff"/><path d="M138 298L158 312 124 303Z" fill="#fff"/><path d="M90 284H142M98 292H132" stroke="#0B2545" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M280 206H326M312 190L328 206 312 222" fill="none" stroke="#E8AA42" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="340" y="34" width="188" height="340" rx="26" fill="#071a33"/><rect x="344" y="38" width="180" height="332" rx="23" fill="none" stroke="#4A678C" stroke-width="2"/>
+<g clip-path="url(#v)"><rect x="352" y="52" width="164" height="304" fill="url(#s)"/><circle cx="478" cy="106" r="20" fill="#F8DDA6"/><path d="M352 262Q392 214 440 238T516 222V356H352Z" fill="#A85A24"/><path d="M372 356Q370 236 434 236T498 356Z" fill="#0B2545"/><path d="M434 236Q498 238 498 356H452Q466 280 434 236Z" fill="#071a33"/><circle cx="434" cy="188" r="42" fill="#7A4524"/><path d="M434 146A42 42 0 0 1 434 230Q456 190 434 146Z" fill="#643619"/><path d="M391 186Q392 138 434 140T477 186Q458 164 434 166T391 186Z" fill="#0B2545"/><path d="M418 204Q434 218 450 204" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="420" cy="187" r="4" fill="#0B2545"/><circle cx="448" cy="187" r="4" fill="#0B2545"/>
+<rect x="366" y="292" width="136" height="36" rx="4" fill="#F2F7FA"/><path d="M380 310H424" stroke="#0B2545" stroke-width="7" stroke-linecap="round"/><path d="M440 310H488" stroke="#A9BACF" stroke-width="7" stroke-linecap="round"/><rect x="352" y="350" width="164" height="6" fill="#071a33"/><rect x="352" y="350" width="66" height="6" fill="#E8AA42"/></g>
+<g stroke="#E8AA42" stroke-width="7" stroke-linecap="round"><path d="M286 270V286M300 258V298M314 266V290"/></g></svg></div></div>
+<div class="wrap" id="work" hidden><div>
+<div class="head"><h2>Scenes</h2><p id="todo"></p></div><div id="shots"></div>
+<section id="voices"><div class="head"><h2>Voices</h2></div><div class="cast" id="cast"></div><button class="quiet" id="addChar" type="button">Add a character</button></section></div>
+<aside aria-label="Your video"><div class="stage"><canvas id="look" width="1080" height="1920" role="img" aria-label="Preview of the chosen scene"></canvas></div>
+<label>Title<input type="text" id="title" placeholder="Name of your comic"></label>
+<label>Last screen<input type="text" id="end" value="Made with Radken Studios"></label>
+<div class="two"><label>Shape<select id="shape"><option value="tall">Tall (Reels, Status)</option><option value="wide">Wide (YouTube)</option><option value="square">Square (posts)</option></select></label>
+<label>Look<select id="style"><option value="comic">Comic</option><option value="radken">Radken</option></select></label></div>
+<div class="two"><label>Music<select id="music"><option value="happy">Cheerful</option><option value="calm">Calm</option><option value="tense">Tense</option><option value="none">None</option></select></label>
+<label>Your own music<span class="own"><span id="ownName">Choose a file</span><input type="file" id="own" accept="audio/*"></span></label></div>
+<button class="go" id="make" type="button">Make the video</button>
+<div><div class="status" role="status"></div><progress max="1" value="0" hidden></progress></div>
+<div id="result" hidden><video id="video" controls playsinline></video><a class="go" id="save" download>Download the video</a></div></aside></div></main>
+<footer><div class="wrap"><span>© 2026 <a href="https://radken.pages.dev/">Radken Consolidated</a>, Dar es Salaam</span><span>Your pages stay on your device. Voices by Kokoro.</span><span class="seal"><img src="img/stewardship.webp" width="560" height="481" loading="lazy" alt="Stewardship: Aedifica ut servias (build to serve)"></span></div></footer>
 <script type="module">
 const $=id=>document.getElementById(id), CDN='https://cdn.jsdelivr.net/npm/';
 const VOICES={am_michael:'Man, warm',am_puck:'Man, lively',am_fenrir:'Man, strong',am_onyx:'Man, deep',am_liam:'Man, young',bm_george:'Man, British',bm_fable:'Man, storyteller',af_heart:'Woman, warm',af_bella:'Woman, bright',af_sarah:'Woman, calm',af_kore:'Woman, firm',af_nova:'Woman, clear',af_sky:'Girl, light',bf_emma:'Woman, British',bf_isabella:'Woman, mature'};
-let cast={Narrator:'bm_george',Kenny:'am_michael',Njoki:'af_heart',Max:'am_puck',Emma:'af_bella',Diana:'af_sarah',Neema:'af_sky'};
-try{cast=JSON.parse(localStorage.getItem('studio-cast'))||cast}catch{}
-const keep=()=>{try{localStorage.setItem('studio-cast',JSON.stringify(cast))}catch{}};
+let cast={Narrator:'bm_george',Man:'am_michael',Woman:'af_heart',Girl:'af_sky'};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+cast=load('rs-cast',cast);const keep=()=>store('rs-cast',cast);
 let shots=[],ownMusic=null,busy=false;
-const say=(t,p)=>{$('status').textContent=t;$('bar').hidden=p==null;if(p!=null)$('bar').value=p};
+const say=(t,p)=>{for(const e of document.querySelectorAll('.status'))e.textContent=t;for(const b of document.querySelectorAll('progress')){b.hidden=p==null;if(p!=null)b.value=p}};
 const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:Math.max(1,Math.round(w)),height:Math.max(1,Math.round(h))});
 
 /* ---- Finding panels: a gutter is a row (or column) that is almost one flat colour from edge to edge ---- */
@@ -85,7 +116,7 @@ function clean(c){const g=c.getContext('2d'),W=c.width,H=c.height,im=g.getImageD
     const thin=b/((x1-x0+1)*(y1-y0+1))<.12;if(b<30||thin||y1-y0>H*.45||x1-x0>W*.5)for(let i=0;i<b;i++)m[q[i]]=3}
   for(let i=0;i<W*H;i++)d[i*4]=d[i*4+1]=d[i*4+2]=m[i]===2?0:255;g.putImageData(im,0,0)}
 let reader;async function ocr(c){if(!reader){const T=(await import(CDN+'tesseract.js@7.0.0/dist/tesseract.esm.min.js')).default;reader=await T.createWorker('eng');await reader.setParameters({tessedit_pageseg_mode:'6'})}
-  const{data}=await reader.recognize(c);return{text:data.text.replace(/\s+/g,' ').replace(/[|]/g,'I').replace(/[_~=*^\\{}<>()®©°\/]/g,'').replace(/\s[—–-]\s/g,' ').replace(/^[^\w"'“‘¿¡(]+|[\s,—–-]+$/g,'').trim(),sure:data.confidence}}
+  const{data}=await reader.recognize(c);return{text:data.text.replace(/\s+/g,' ').replace(/[|]/g,'I').replace(/[_~=*^\\{}<>()®©°\/]/g,'').replace(/\s[—–-]\s/g,' ').replace(/^[^\w"'“‘¿¡(]+|[\s,—–-]+$/g,'').replace(/\s+/g,' ').trim(),sure:data.confidence}}
 
 /* Comic lettering leans; read it at a few angles and keep the reading the reader trusts most */
 async function best(c){let top={text:'',sure:0};for(const lean of[.22,.12,0]){const o=canvas(c.width+c.height*lean,c.height),g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,o.width,o.height);g.setTransform(1,0,lean,1,0,0);g.drawImage(c,0,0);const t=await ocr(o);if(t.sure>top.sure)top=t;if(top.sure>93)break}return top}
@@ -105,20 +136,31 @@ async function addPages(files){if(busy)return;busy=true;files=[...files].filter(
       shot.lines.push({who:'',text:t.text,cx:(cx-shot.r.x)/shot.r.w,cy:(cy-shot.r.y)/shot.r.h,fx:((cx*.45+b.tx/f*.55)-shot.r.x)/shot.r.w})}
     if(cover){const y=ps[0].y+ps[0].h,h=H-y;if(h>H*.02){const o=canvas(W*1.5,h*1.5),og=o.getContext('2d');og.drawImage(img,0,y,W,h,0,0,o.width,o.height);const t=await ocr(o);t.text=t.text.replace(/^[B-HJ-Z] (?=[A-Z])/,'');if(t.sure>60)mine[0].lines.push({who:'Narrator',text:t.text,cx:.5,cy:1,fx:.5})}}
     mine.forEach(s=>s.lines.sort((a,b)=>(a.cx+a.cy*1.2)-(b.cx+b.cy*1.2)));shots.push(...mine)}
-    const n=shots.reduce((a,s)=>a+s.lines.length,0);say(`Found ${shots.length} panels and ${n} lines of speech.`);$('work').hidden=!shots.length;show()
-  }catch(e){console.error(e);say('That did not work: '+e.message)}busy=false}
+    const n=shots.reduce((a,s)=>a+s.lines.length,0);say(`Found ${shots.length} scenes and ${n} lines of speech.`);now=0;$('work').hidden=!shots.length;document.body.classList.toggle('open',!!shots.length);show();if(shots.length)$('work').scrollIntoView()
+  }catch(e){console.error(e);say('That did not work: '+e.message)}busy=false;look()}
 
 /* ---- The script ---- */
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
-function show(){$('shots').replaceChildren(...shots.map((s,i)=>{const c=canvas(640,640*s.r.h/s.r.w);c.getContext('2d').drawImage(s.img,s.r.x,s.r.y,s.r.w,s.r.h,0,0,c.width,c.height);
-  const side=el('div');s.lines.forEach((l,j)=>{
-    const who=el('select',{className:l.who?'':'ask',ariaLabel:'Who says this',onchange(){l.who=this.value;this.className=l.who?'':'ask'}},el('option',{value:'',textContent:'Who says this?'}),...Object.keys(cast).map(n=>el('option',{value:n,textContent:n})));who.value=l.who;
-    const hear=el('button',{type:'button',textContent:'Hear it',onclick:()=>play(l,hear)});
-    side.append(el('div',{className:'line'},who,el('div',{className:'row'},hear,el('button',{type:'button',textContent:'Remove line',onclick(){s.lines.splice(j,1);show()}})),el('textarea',{value:l.text,rows:2,ariaLabel:'Words',oninput(){l.text=this.value}})))});
-  side.append(el('div',{className:'row'},el('button',{type:'button',textContent:'Add a line',onclick(){s.lines.push({who:'',text:'',cx:.5,cy:.5,fx:.5});show()}}),el('button',{type:'button',textContent:'Leave out this panel',onclick(){shots.splice(i,1);show()}})));
-  return el('div',{className:'shot'},c,side)}));
-  $('cast').replaceChildren(...Object.keys(cast).map(n=>{const s=el('select',{onchange(){cast[n]=this.value;keep()}},...Object.entries(VOICES).map(([v,t])=>el('option',{value:v,textContent:t})));s.value=cast[n];return el('label',{},n,s)}))}
-$('addChar').onclick=()=>{const i=el('input',{type:'text',ariaLabel:'Name',placeholder:'Name, then Enter'});i.onkeydown=e=>{if(e.key==='Enter'&&i.value.trim()){cast[i.value.trim()]='bf_isabella';keep();show();i.remove()}};$('addChar').after(i);i.focus()};
+let now=0;
+function show(){now=Math.min(now,shots.length-1);const open=shots.reduce((n,s)=>n+s.lines.filter(l=>!l.who).length,0);
+  $('todo').textContent=open?`${open} ${open===1?'line needs':'lines need'} a speaker`:'Every line has a speaker';
+  $('shots').replaceChildren(...shots.map((s,i)=>{const c=canvas(560,560*Math.min(s.r.h/s.r.w,.8));const k=Math.max(c.width/s.r.w,c.height/s.r.h);c.getContext('2d').drawImage(s.img,s.r.x,s.r.y,c.width/k,c.height/k,0,0,c.width,c.height);
+    const side=el('div',{className:'side'});s.lines.forEach((l,j)=>{
+      const who=el('select',{className:l.who?'':'ask',ariaLabel:'Who says this',onchange(){l.who=this.value;show()}},el('option',{value:'',textContent:'Who says this?'}),...Object.keys(cast).map(n=>el('option',{value:n,textContent:n})));who.value=l.who;
+      const hear=el('button',{type:'button',className:'quiet',textContent:'Listen',onclick:()=>play(l,hear)});
+      side.append(el('div',{className:'line'},el('div',{className:'row'},who,hear,el('button',{type:'button',className:'quiet',textContent:'Remove',onclick(){s.lines.splice(j,1);show()}})),el('textarea',{value:l.text,rows:2,ariaLabel:'Words',oninput(){l.text=this.value;look()}})))});
+    if(!s.lines.length)side.append(el('p',{className:'none',textContent:'No speech in this scene.'}));
+    side.append(el('div',{className:'row'},el('button',{type:'button',className:'quiet',textContent:'Add a line',onclick(){s.lines.push({who:'',text:'',cx:.5,cy:.5,fx:.5});show()}}),el('button',{type:'button',className:'quiet',textContent:'Leave out scene',onclick(){shots.splice(i,1);show()}})));
+    const pic=el('button',{type:'button',className:'pic',ariaLabel:'Preview scene '+(i+1),onclick(){pick(i)}},c,el('span',{textContent:'Scene '+(i+1)}));
+    const card=el('article',{className:'scene'+(i===now?' on':'')},pic,side);card.addEventListener('focusin',()=>pick(i));return card}));
+  $('cast').replaceChildren(...Object.keys(cast).map(n=>{const s=el('select',{ariaLabel:'Voice for '+n,onchange(){cast[n]=this.value;keep()}},...Object.entries(VOICES).map(([v,t])=>el('option',{value:v,textContent:t})));s.value=cast[n];
+    const name=el('input',{type:'text',value:n,ariaLabel:'Character name',onchange(){const v=this.value.trim();if(!v||(v!==n&&cast[v])){this.value=n;return}cast=Object.fromEntries(Object.entries(cast).map(([k,x])=>[k===n?v:k,x]));shots.forEach(q=>q.lines.forEach(l=>{if(l.who===n)l.who=v}));keep();show()}});return el('div',{className:'who'},name,s)}));look()}
+function pick(i){if(i===now)return;now=i;document.querySelectorAll('.scene').forEach((e,k)=>e.classList.toggle('on',k===i));look()}
+/* A still of the chosen scene, drawn by the same code that draws the video */
+let waiting;function look(){clearTimeout(waiting);waiting=setTimeout(async()=>{if(!shots[now]||busy)return;await fonts();const S=SHAPE[$('shape').value],c=$('look'),s={...shots[now]};s.lines=s.lines.filter(l=>l.text.trim()).slice(0,1).map(l=>({...l,t:.6,d:1}));const p=prepare(S,s);p.t=0;p.d=3;
+  if(c.width!==S.W||c.height!==S.H){c.width=S.W;c.height=S.H}draw(c.getContext('2d'),S,{title:$('title').value.trim(),end:'',shots:[p]},2.4)},60)}
+$('addChar').onclick=()=>{let n=2,v='Character';while(cast[v])v='Character '+n++;cast[v]='bf_isabella';keep();show();const f=$('cast').lastChild.querySelector('input');f.focus();f.select()};
+for(const k of['title','end','shape','style','music']){const v=load('rs-'+k);if(v!=null)$(k).value=v;$(k).addEventListener('input',()=>{store('rs-'+k,$(k).value);look()})}
 
 /* ---- Voices: Kokoro, an open voice model, running in a worker on this computer ---- */
 let worker,jobs={},id=0;const made=new Map();
@@ -150,6 +192,8 @@ async function mix(plan){const o=new OfflineAudioContext(2,Math.ceil(plan.T*4800
 $('own').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const ac=new AudioContext({sampleRate:48000});ownMusic=await ac.decodeAudioData(await f.arrayBuffer());ac.close();$('ownName').textContent='Using '+f.name}catch{say('That music file could not be read.')}};
 
 /* ---- Picture ---- */
+const LOOKS={comic:{ink:'#0B2545',box:'#ffe51f',title:'#ffe51f',head:'400 {}px Bangers',dim:'rgba(11,37,69,.42)',stroke:1},radken:{ink:'#0B2545',box:'#F2F7FA',title:'#E8AA42',head:'800 {}px "Bricolage Grotesque"',dim:'rgba(11,37,69,.4)',stroke:0}};
+const lk=()=>LOOKS[$('style').value]||LOOKS.comic,fonts=()=>Promise.all(['400 80px Bangers','800 80px "Bricolage Grotesque"','700 60px "Bricolage Grotesque"'].map(f=>document.fonts.load(f)));
 const SHAPE={tall:{W:1080,H:1920,vw:1000,min:660,max:1230,top:250,size:62},wide:{W:1920,H:1080,vw:1800,min:640,max:740,top:120,size:56},square:{W:1080,H:1080,vw:1000,min:600,max:680,top:120,size:50}};
 const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 function prepare(S,s){const{r}=s,k=Math.max(S.vw/r.w,S.min/r.h),w=Math.min(r.w*k,S.vw),h=Math.min(r.h*k,S.max);
@@ -162,14 +206,14 @@ function panel(g,S,s,t,dx=0){const u=t/s.d,n=s.pts.length-1;let p=0;
   const z=1+.05*u,sw=s.w/s.k/z,sh=s.h/s.k/z,x=s.r.x+(s.r.w-sw)*(s.roomX?p:.5),y=s.r.y+(s.r.h-sh)*(s.roomY?ease(u*1.1):.12),X=(S.W-s.w)/2+dx;
   g.fillStyle='#fff';g.fillRect(X-14,s.y-14,s.w+28,s.h+28);g.fillStyle='#0B2545';g.fillRect(X-8,s.y-8,s.w+16,s.h+16);g.drawImage(s.img,x,y,sw,sh,X,s.y,s.w,s.h)}
 function wrap(g,text,max){const out=[[]];let w=0;const sp=g.measureText(' ').width;for(const q of text.split(/\s+/)){const m=g.measureText(q).width;if(w&&w+m>max){out.push([]);w=0}out.at(-1).push({q,x:w,m});w+=m+sp}return out}
-function caption(g,S,l,t,y){g.font=`700 ${S.size}px Bricolage,system-ui,sans-serif`;g.textBaseline='alphabetic';g.textAlign='left';const rows=wrap(g,l.text,S.vw-100),lh=S.size*1.22,h=rows.length*lh+S.size*.7,wide=Math.max(...rows.map(r=>r.at(-1).x+r.at(-1).m)),w=wide+80,x=(S.W-w)/2;
+function caption(g,S,l,t,y){g.font=`700 ${S.size}px "Bricolage Grotesque",system-ui,sans-serif`;g.textBaseline='alphabetic';g.textAlign='left';const rows=wrap(g,l.text,S.vw-100),lh=S.size*1.22,h=rows.length*lh+S.size*.7,wide=Math.max(...rows.map(r=>r.at(-1).x+r.at(-1).m)),w=wide+80,x=(S.W-w)/2;
   const pop=ease((t-l.t+.12)/.16),s=.9+.1*pop;y=Math.min(y,S.H-h-(S.W<S.H?260:24));g.save();g.globalAlpha=pop;g.translate(S.W/2,y+h/2);g.scale(s,s);g.translate(-S.W/2,-y-h/2);
-  g.fillStyle='#0B2545';g.fillRect(x-6,y-6,w+12,h+12);g.fillStyle='#ffe51f';g.fillRect(x,y,w,h);
-  const all=l.text.replace(/\s/g,'').length;let seen=0;rows.forEach((r,i)=>{const ox=(S.W-r.at(-1).x-r.at(-1).m)/2;for(const q of r){const on=(t-l.t)/l.d*all>=seen-1;seen+=q.q.length;g.fillStyle=on?'#0B2545':'rgba(11,37,69,.42)';g.fillText(q.q,ox+q.x,y+S.size*1.18+i*lh)}});g.restore()}
-function title(g,S,text,size,y){g.font=`400 ${size}px Bangers,Impact,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const w=g.measureText(text).width;if(w>S.W-100){size*=(S.W-100)/w;g.font=`400 ${size}px Bangers,Impact,sans-serif`}g.lineWidth=size*.2;g.strokeStyle='#0B2545';g.strokeText(text,S.W/2,y);g.fillStyle='#ffe51f';g.fillText(text,S.W/2,y)}
+  g.fillStyle='#0B2545';g.fillRect(x-6,y-6,w+12,h+12);g.fillStyle=lk().box;g.fillRect(x,y,w,h);if(!lk().stroke){g.fillStyle='#E8AA42';g.fillRect(x,y+h-8,w,8)}
+  const all=l.text.replace(/\s/g,'').length;let seen=0;rows.forEach((r,i)=>{const ox=(S.W-r.at(-1).x-r.at(-1).m)/2;for(const q of r){const on=(t-l.t)/l.d*all>=seen-1;seen+=q.q.length;g.fillStyle=on?lk().ink:lk().dim;g.fillText(q.q,ox+q.x,y+S.size*1.18+i*lh)}});g.restore()}
+function title(g,S,text,size,y){const L=lk(),font=z=>g.font=L.head.replace('{}',z)+',Impact,sans-serif';if(!L.stroke)size*=.8;font(size);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const w=g.measureText(text).width;if(w>S.W-100){size*=(S.W-100)/w;font(size)}if(L.stroke){g.lineWidth=size*.2;g.strokeStyle=L.ink;g.strokeText(text,S.W/2,y)}g.fillStyle=L.title;g.fillText(text,S.W/2,y)}
 function draw(g,S,plan,t){let i=plan.shots.findIndex(s=>t<s.t+s.d);const last=plan.shots.at(-1),end=i<0,s=end?last:plan.shots[i],prev=plan.shots[i-1];
   g.imageSmoothingQuality='high';g.drawImage(s.back,0,0,S.W,S.H);g.fillStyle='rgba(11,37,69,.6)';g.fillRect(0,0,S.W,S.H);
-  if(end){const u=ease((t-last.t-last.d)/.4);g.fillStyle=`rgba(11,37,69,${.9*u})`;g.fillRect(0,0,S.W,S.H);g.globalAlpha=u;title(g,S,plan.title,S.size*2.6,S.H*.42);g.font=`700 ${S.size*.82}px Bricolage,system-ui,sans-serif`;g.fillStyle='#fff';g.textAlign='center';wrap(g,plan.end,S.vw-60).forEach((r,k)=>g.fillText(r.map(q=>q.q).join(' '),S.W/2,S.H*.42+S.size*(2.6+k*1.1)));g.globalAlpha=1;return}
+  if(end){const u=ease((t-last.t-last.d)/.4);g.fillStyle=`rgba(11,37,69,${.9*u})`;g.fillRect(0,0,S.W,S.H);g.globalAlpha=u;title(g,S,plan.title,S.size*2.6,S.H*.42);g.font=`700 ${S.size*.82}px "Bricolage Grotesque",system-ui,sans-serif`;g.fillStyle='#fff';g.textAlign='center';wrap(g,plan.end,S.vw-60).forEach((r,k)=>g.fillText(r.map(q=>q.q).join(' '),S.W/2,S.H*.42+S.size*(2.6+k*1.1)));g.globalAlpha=1;return}
   const q=t-s.t,e=i?1-(1-Math.min(1,q/.3))**3:1;if(e<1)panel(g,S,prev,prev.d,-S.W*e);panel(g,S,s,q,S.W*(1-e));
   title(g,S,plan.title,S.W<S.H?92:64,S.W<S.H?S.top*.62:S.top*.46);
   const l=s.lines.filter(l=>t>=l.t-.12).at(-1);if(l)caption(g,S,l,t,s.y+s.h+(S.W<S.H?70:36))}
@@ -180,7 +224,7 @@ $('make').onclick=async()=>{if(busy||!shots.length)return;busy=true;$('make').di
     let t=0;const plan={title:$('title').value.trim(),end:$('end').value.trim(),lines:[],shots:[]};
     for(const s of shots){let u=t+.65;const ls=s.lines.filter(l=>bufs.has(l)).map(l=>{const buf=bufs.get(l),x={...l,text:l.text.trim(),buf,t:u,d:buf.duration};u+=buf.duration+.3;plan.lines.push(x);return x});
       const p=prepare(S,{...s,lines:ls});p.t=t;p.d=Math.max(u-t+.35,ls.length?2.4:2.6);t+=p.d;plan.shots.push(p)}
-    plan.T=t+3;await Promise.all([document.fonts.load('80px Bangers'),document.fonts.load('700 60px Bricolage')]);window.studioPlan=plan;
+    plan.T=t+3;await fonts();
     say('Mixing the sound',0);const audio=await mix(plan);
     const M=await import(CDN+'mediabunny@1.66.8/dist/bundles/mediabunny.mjs'),size={width:S.W,height:S.H,bitrate:4e6};
     const h264=await M.canEncodeVideo('avc',size),aac=await M.canEncodeAudio('aac',{numberOfChannels:2,sampleRate:48000,bitrate:160000});
@@ -192,10 +236,10 @@ $('make').onclick=async()=>{if(busy||!shots.length)return;busy=true;$('make').di
       draw(g,S,plan,f/30);await v.add(f/30,1/30)}
     await out.finalize();const blob=new Blob([out.target.buffer],{type:mp4?'video/mp4':'video/webm'}),url=URL.createObjectURL(blob);
     $('video').src=url;$('save').href=url;$('save').download=(plan.title||'comic').replace(/[^\w]+/g,'-').toLowerCase()+(mp4?'.mp4':'.webm');$('result').hidden=false;
-    say(`Your video is ready: ${Math.round(plan.T)} seconds.`+(mp4&&aac?'':' This browser can’t make the most widely accepted sound format; use Chrome or Edge on Windows or Mac for Instagram and WhatsApp.'));$('result').scrollIntoView({behavior:'smooth'});window.studioBlob=blob
+    say(`Your video is ready: ${Math.round(plan.T)} seconds.`+(mp4&&aac?'':' This browser can’t make the most widely accepted sound format; use Chrome or Edge on Windows or Mac for Instagram and WhatsApp.'));$('result').scrollIntoView({behavior:'smooth',block:'nearest'});window.studioBlob=blob
   }catch(e){console.error(e);say('The video stopped: '+e.message)}busy=false;$('make').disabled=false};
 
 $('pages').onchange=e=>addPages(e.target.files);
 const D=$('drop');D.ondragover=e=>{e.preventDefault();D.classList.add('over')};D.ondragleave=()=>D.classList.remove('over');D.ondrop=e=>{e.preventDefault();D.classList.remove('over');addPages(e.dataTransfer.files)};
-window.studio={shots:()=>shots,cast,show,draw,SHAPE};
+window.studio={shots:()=>shots,show,setCast:c=>{cast=c;keep()}};
 </script></body></html>
